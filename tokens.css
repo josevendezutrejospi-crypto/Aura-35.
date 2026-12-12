@@ -1,24 +1,27 @@
 :root {
-  --bg-app: #0d0e10;
-  --bg-bar: #070809;
-  --bg-surface: rgba(24, 26, 30, 0.72);
-  --bg-surface-solid: #16181c;
-  --bg-surface-hover: rgba(42, 46, 52, 0.85);
-  --border-glass: rgba(255, 255, 255, 0.14);
-  --text-primary: #f5f6f8;
-  --text-muted: #9ea4b0;
-  --accent: #f2b84b;
-  --live-active: #ffd166;
+  --bg-app: #090a0c;
+  --bg-bar: #050607;
+  --bg-surface: rgba(26, 28, 34, 0.68);
+  --bg-surface-solid: #15171c;
+  --bg-surface-hover: rgba(44, 48, 56, 0.82);
+  --border-glass: rgba(255, 255, 255, 0.16);
+  --border-glass-strong: rgba(255, 255, 255, 0.28);
+  --text-primary: #f7f8fa;
+  --text-muted: #a4abb8;
+  --accent: #f5bf4f;
+  --live-active: #ffd466;
   --live-rec: #ff3b30;
 
-  --glass-blur: 12px;
-  --glass-opacity: 0.72;
+  --glass-blur: 18px;
+  --glass-saturate: 155%;
+  --glass-opacity: 0.68;
   --radius-pill: 999px;
-  --radius-card: 18px;
-  --radius-sm: 10px;
+  --radius-card: 22px;
+  --radius-sm: 12px;
 }
 
 body[data-perf="low"] {
   --glass-blur: 0px;
+  --glass-saturate: 100%;
   --glass-opacity: 0.96;
 }

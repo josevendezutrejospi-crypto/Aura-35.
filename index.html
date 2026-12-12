@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>AURA 35 — Cámara Cinematográfica</title>
-  <meta name="theme-color" content="#070809" />
+  <meta name="theme-color" content="#050607" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,23 +32,53 @@
 
     <section id="quickDrawer" class="quick-drawer glass-surface" aria-label="Ajustes rápidos">
       <div class="drawer-row">
+        <span>Exposición (EV)</span>
+        <div class="ev-controls">
+          <input id="evSlider" class="ev-slider" type="range" min="-2" max="2" step="0.1" value="0" aria-label="Compensación de exposición" />
+          <span id="evValue" class="ev-val">0.0 EV</span>
+          <button id="evReset" class="pill-btn glass-surface" type="button">0</button>
+        </div>
+      </div>
+
+      <div class="drawer-row">
         <span>Cuadrícula (Grid)</span>
         <button id="gridToggle" class="pill-btn glass-surface" type="button">OFF</button>
       </div>
+
       <div class="drawer-row">
         <span>Fechador '98</span>
         <button id="dateToggle" class="pill-btn glass-surface" type="button">ON</button>
       </div>
+
+      <div class="wm-box">
+        <div class="wm-head">
+          <span>Marca de agua</span>
+          <button id="wmToggle" class="pill-btn glass-surface" type="button">OFF</button>
+        </div>
+        <div class="wm-input-row">
+          <input id="wmInput" class="wm-input" type="text" maxlength="24" placeholder="Texto (máx. 24 caracteres)" aria-label="Texto de marca de agua" />
+          <span id="wmCount" class="wm-count">0/24</span>
+        </div>
+      </div>
+
       <div class="drawer-note">
-        Retrato simulado por enfoque (sin detección ML). Marca de agua disponible en Fase C.
+        Toca el visor para enfocar/exponer. Retrato y marca de agua se aplican en foto y clip Live.
       </div>
     </section>
 
     <main class="viewport-wrap">
-      <div class="viewport">
+      <div id="viewport" class="viewport">
         <div id="gridOverlay" class="grid-overlay" aria-hidden="true"></div>
+        <div id="portraitVignette" class="portrait-vignette" aria-hidden="true"></div>
+        <div id="focusReticle" class="focus-reticle" aria-hidden="true">
+          <span class="focus-sun">☀</span>
+        </div>
         <video id="video" autoplay playsinline muted></video>
         <canvas id="glCanvas"></canvas>
+        <div class="hud-badges">
+          <span id="evHud" class="hud-tag hidden">0.0 EV</span>
+          <span id="wmHud" class="hud-tag hidden"></span>
+        </div>
       </div>
     </main>
 
