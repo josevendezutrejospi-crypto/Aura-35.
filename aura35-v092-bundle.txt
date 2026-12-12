@@ -1,0 +1,1795 @@
+AURA35_BUNDLE_VERSION=v0.9.2
+
+=== FILE_START: tokens.css (sha256:599cca9ec9ed) ===
+
+:root {
+  --bg-app: #050609;
+  --bg-bar: #030406;
+  --bg-surface: rgba(30, 36, 48, 0.56);
+  --bg-surface-solid: #161a24;
+  --bg-surface-hover: rgba(52, 60, 76, 0.72);
+  --border-glass: rgba(255, 255, 255, 0.28);
+  --border-glass-strong: rgba(255, 255, 255, 0.48);
+  --text-primary: #f9faff;
+  --text-muted: #b8c2d4;
+  --accent: #f5bf4f;
+  --live-active: #ffd466;
+  --live-rec: #ff3b30;
+
+  --glass-blur: 26px;
+  --glass-saturate: 200%;
+  --glass-opacity: 0.54;
+  --radius-pill: 999px;
+  --radius-card: 28px;
+  --radius-sm: 15px;
+}
+
+body[data-perf="low"] {
+  --glass-blur: 0px;
+  --glass-saturate: 100%;
+  --glass-opacity: 0.96;
+}
+
+
+=== FILE_END: tokens.css ===
+
+
+=== FILE_START: glass.css (sha256:fc95214b8160) ===
+
+.glass-surface {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface-solid);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.55),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.36),
+    inset 0 -1.5px 1px rgba(255, 255, 255, 0.10);
+  will-change: transform, opacity;
+}
+
+.glass-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 36%,
+    rgba(255, 255, 255, 0) 68%
+  );
+  opacity: 0.9;
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass-surface {
+    background-color: color-mix(in srgb, var(--bg-surface-solid) calc(var(--glass-opacity) * 100%), transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-surface {
+    background-color: var(--bg-surface-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .glass-surface::before {
+    display: none;
+  }
+}
+
+body[data-perf="low"] .glass-surface {
+  background-color: var(--bg-surface-solid);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body[data-perf="low"] .glass-surface::before {
+  display: none;
+}
+
+
+=== FILE_END: glass.css ===
+
+
+=== FILE_START: app.css (sha256:17ea60f28a0c) ===
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  background:
+    radial-gradient(circle at 16% 10%, rgba(245, 191, 79, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 85% 15%, rgba(125, 185, 255, 0.16) 0%, transparent 50%),
+    radial-gradient(circle at 50% 0%, #1c2230 0%, var(--bg-bar) 74%);
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 12px;
+  z-index: 30;
+}
+
+.top-left-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.ver-pill {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(245, 191, 79, 0.18);
+  color: var(--accent);
+  border: 1px solid rgba(245, 191, 79, 0.42);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pill-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.pill-btn:active {
+  transform: scale(0.95);
+}
+
+.pill-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: rgba(245, 191, 79, 0.18);
+}
+
+.pill-btn.live-on {
+  border-color: var(--live-active);
+  color: var(--live-active);
+}
+
+.pill-btn.recording {
+  border-color: var(--live-rec);
+  color: #fff;
+  background-color: rgba(255, 59, 48, 0.65);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.pill-btn.live-on .live-dot,
+.pill-btn.recording .live-dot {
+  opacity: 1;
+}
+
+.viewport-wrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 10px;
+  overflow: hidden;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 100%;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: #040507;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.78), inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
+}
+
+.viewport video,
+.viewport canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.viewport video {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.screen-flash {
+  position: fixed;
+  inset: 0;
+  background: #fff9e8;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 55;
+  transition: opacity 0.14s ease-out;
+}
+
+.screen-flash.active {
+  opacity: 0.95;
+}
+
+.timer-countdown {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 68px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 14;
+  pointer-events: none;
+}
+
+.timer-countdown.visible {
+  display: flex;
+}
+
+.viewport.portrait-active canvas {
+  transform: scale(1.035);
+  transform-origin: var(--focus-x, 50%) var(--focus-y, 50%);
+  transition: transform 0.22s ease;
+}
+
+body[data-perf="low"] .viewport.portrait-active canvas {
+  transform: none;
+  transition: none;
+}
+
+.portrait-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+  transition: opacity 0.2s ease;
+  background: radial-gradient(
+    circle at var(--focus-x, 50%) var(--focus-y, 50%),
+    transparent 34%,
+    rgba(6, 7, 10, 0.34) 68%,
+    rgba(4, 5, 8, 0.7) 100%
+  );
+}
+
+.viewport.portrait-active .portrait-vignette {
+  opacity: 1;
+}
+
+body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
+  opacity: 0.35;
+}
+
+.focus-reticle {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  margin-left: -35px;
+  margin-top: -35px;
+  left: var(--focus-x, 50%);
+  top: var(--focus-y, 50%);
+  border-radius: 16px;
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.22);
+  transition: opacity 0.25s ease, transform 0.22s ease;
+  z-index: 8;
+}
+
+.focus-reticle.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.focus-sun {
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+  background-size: 33.333% 33.333%;
+  z-index: 6;
+}
+
+.grid-overlay.visible {
+  opacity: 1;
+}
+
+.hud-badges {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.hud-group-left,
+.hud-group-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hud-tag {
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  background: rgba(8, 10, 14, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hud-tag.date-tag {
+  color: var(--accent);
+}
+
+.hud-tag.hidden {
+  display: none;
+}
+
+.live-indicator {
+  position: fixed;
+  top: calc(58px + env(safe-area-inset-top));
+  right: 14px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: rgba(255, 59, 48, 0.9);
+  z-index: 36;
+  display: none;
+}
+
+.live-indicator.recording {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quick-drawer {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  top: calc(56px + env(safe-area-inset-top));
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  z-index: 34;
+  max-height: 72dvh;
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.quick-drawer.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.drawer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 2px;
+  font-size: 13px;
+}
+
+.drawer-row + .drawer-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ev-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ev-slider {
+  width: 88px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.ev-val {
+  min-width: 46px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.ev-step-btn {
+  padding: 4px 7px;
+  font-size: 10px;
+}
+
+.wm-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.wm-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wm-input {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-glass);
+  background: rgba(6, 8, 12, 0.72);
+  color: var(--text-primary);
+  font-size: 12px;
+  outline: none;
+}
+
+.wm-input:focus {
+  border-color: var(--accent);
+}
+
+.wm-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 36px;
+  text-align: right;
+}
+
+.drawer-note {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.bottom-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 14px 14px;
+  z-index: 30;
+}
+
+.mode-switch {
+  display: inline-flex;
+  align-self: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  gap: 2px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mode-btn.active {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--text-primary);
+}
+
+.shutter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 350px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.shutter {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--text-primary);
+  background: transparent;
+  padding: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease;
+}
+
+.shutter:active {
+  transform: scale(0.94);
+}
+
+.shutter-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--text-primary);
+  transition: background-color 0.15s ease, transform 0.15s ease, border-radius 0.15s ease;
+}
+
+.shutter.live-mode .shutter-inner {
+  background: var(--live-active);
+}
+
+.shutter.video-mode .shutter-inner {
+  background: var(--live-rec);
+}
+
+.shutter.video-recording .shutter-inner {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--live-rec);
+}
+
+#previewModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 6, 9, 0.96);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px;
+  z-index: 65;
+}
+
+#mediaContainer {
+  max-width: 100%;
+  max-height: 62vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#mediaContainer img,
+#mediaContainer video {
+  max-width: 100%;
+  max-height: 62vh;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+}
+
+.modal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 480px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #07080a;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+}
+
+
+=== FILE_END: app.css ===
+
+
+=== FILE_START: index.html (sha256:2e4a1b6367bc) ===
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AURA 35</title>
+  <meta name="theme-color" content="#040507" />
+  <link rel="manifest" href="./manifest.webmanifest?v=090" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="AURA 35" />
+  <link rel="stylesheet" href="./tokens.css?v=090" />
+  <link rel="stylesheet" href="./glass.css?v=090" />
+  <link rel="stylesheet" href="./app.css?v=090" />
+</head>
+<body>
+  <div id="screenFlash" class="screen-flash" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-left-group">
+        <div class="brand">AURA <span>35</span></div>
+        <span class="ver-pill">v0.9</span>
+      </div>
+      <div class="top-actions">
+        <button id="flashToggle" class="pill-btn glass-surface" type="button" title="Flash trasero / interactivo">⚡ OFF</button>
+        <button id="liveToggle" class="pill-btn glass-surface" type="button">
+          <span class="live-dot"></span>
+          <span id="liveLabel">LIVE</span>
+        </button>
+        <button id="drawerToggle" class="pill-btn glass-surface" type="button" aria-expanded="false" aria-controls="quickDrawer">
+          Ajustes ▾
+        </button>
+      </div>
+    </header>
+
+    <section id="quickDrawer" class="quick-drawer glass-surface" aria-label="Ajustes rápidos">
+      <div class="drawer-row">
+        <span>Exposición (EV)</span>
+        <div class="ev-controls">
+          <button id="evMinus" class="pill-btn glass-surface ev-step-btn" type="button">-1.0</button>
+          <input id="evSlider" class="ev-slider" type="range" min="-2" max="2" step="0.1" value="0" aria-label="Compensación de exposición" />
+          <button id="evPlus" class="pill-btn glass-surface ev-step-btn" type="button">+1.0</button>
+          <span id="evValue" class="ev-val">0.0 EV</span>
+          <button id="evReset" class="pill-btn glass-surface ev-step-btn" type="button">0</button>
+        </div>
+      </div>
+
+      <div class="drawer-row">
+        <span>Temporizador</span>
+        <button id="timerToggle" class="pill-btn glass-surface" type="button">OFF</button>
+      </div>
+
+      <div class="drawer-row">
+        <span>Espejo (derecha/izquierda)</span>
+        <button id="mirrorToggle" class="pill-btn glass-surface" type="button">OFF</button>
+      </div>
+
+      <div class="drawer-row">
+        <span>Cuadrícula (Grid)</span>
+        <button id="gridToggle" class="pill-btn glass-surface" type="button">OFF</button>
+      </div>
+
+      <div class="drawer-row">
+        <span>Fechador '98</span>
+        <button id="dateToggle" class="pill-btn glass-surface" type="button">OFF</button>
+      </div>
+
+      <div class="wm-box">
+        <div class="wm-head">
+          <span>Marca de agua</span>
+          <button id="wmToggle" class="pill-btn glass-surface" type="button">OFF</button>
+        </div>
+        <div class="wm-input-row">
+          <input id="wmInput" class="wm-input" type="text" maxlength="24" placeholder="Texto (máx. 24 caracteres)" aria-label="Texto de marca de agua" />
+          <span id="wmCount" class="wm-count">0/24</span>
+        </div>
+      </div>
+
+      <div class="drawer-note">
+        Toca el visor para enfocar/exponer. Modos activos: Foto, Retrato, Video y LIVE.
+      </div>
+    </section>
+
+    <main class="viewport-wrap">
+      <div id="viewport" class="viewport">
+        <div id="gridOverlay" class="grid-overlay" aria-hidden="true"></div>
+        <div id="portraitVignette" class="portrait-vignette" aria-hidden="true"></div>
+        <div id="focusReticle" class="focus-reticle" aria-hidden="true">
+          <span class="focus-sun">☀</span>
+        </div>
+        <div id="timerCountdown" class="timer-countdown" aria-live="assertive"></div>
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="glCanvas"></canvas>
+        <div class="hud-badges">
+          <div class="hud-group-left">
+            <span id="evHud" class="hud-tag hidden">0.0 EV</span>
+            <span id="wmHud" class="hud-tag hidden"></span>
+          </div>
+          <div class="hud-group-right">
+            <span id="dateHud" class="hud-tag date-tag hidden">'98</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="liveBadge" class="live-indicator">● GRABANDO...</div>
+
+    <footer class="bottom-panel">
+      <div class="mode-switch glass-surface" role="tablist" aria-label="Modo de captura">
+        <button class="mode-btn active" data-mode="photo" type="button">FOTO</button>
+        <button class="mode-btn" data-mode="portrait" type="button">RETRATO</button>
+        <button class="mode-btn" data-mode="video" type="button">VIDEO</button>
+      </div>
+
+      <div class="shutter-row">
+        <button class="icon-btn glass-surface" id="flipBtn" title="Cambiar cámara" aria-label="Cambiar cámara" type="button">↺</button>
+        <button class="shutter live-mode" id="shutterBtn" aria-label="Capturar" type="button">
+          <div class="shutter-inner"></div>
+        </button>
+        <label class="icon-btn glass-surface" style="display:flex;align-items:center;justify-content:center;" title="Subir foto">
+          +
+          <input type="file" id="uploadInput" accept="image/*" style="display:none;" />
+        </label>
+      </div>
+    </footer>
+  </div>
+
+  <div id="previewModal">
+    <div id="mediaContainer"></div>
+    <div class="modal-toolbar">
+      <button id="shareBtn" class="btn-secondary" type="button">Compartir</button>
+      <button id="igStoryBtn" class="btn-secondary" type="button">Historia IG</button>
+    </div>
+    <div class="modal-actions">
+      <a id="downloadLink" class="btn-primary" download="aura35-capture">Guardar en Galería</a>
+      <button id="closeModal" class="btn-secondary" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    function show(t) {
+      var d = document.getElementById('dbg');
+      if (!d) {
+        d = document.createElement('div'); d.id = 'dbg';
+        d.style.cssText = 'position:fixed;left:8px;right:8px;top:90px;z-index:999;background:#400;color:#fff;font:12px/1.4 monospace;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-all;';
+        document.body.appendChild(d);
+      }
+      d.textContent += t + '\n';
+    }
+    window.addEventListener('error', function (e) {
+      if (e.target && e.target.src) show('No cargó: ' + e.target.src);
+      else show('Error: ' + e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) {
+      show('Fallo: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
+    });
+    setTimeout(function () {
+      if (window.__auraBoot) return;
+      show('AURA 35 no arrancó. Revisando archivos...');
+      ['main.js','engine.js','camera.js','capture.js','perf.js','settings.js','ui.js'].forEach(function (f) {
+        fetch('./' + f, { cache: 'no-store' }).then(function (r) {
+          show(f + ' -> ' + r.status + (r.ok ? ' OK' : ' NO ENCONTRADO'));
+        }).catch(function () { show(f + ' -> error de red'); });
+      });
+      if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+      if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
+    }, 3500);
+  })();
+  </script>
+  <script type="module" src="./main.js?v=090"></script>
+</body>
+</html>
+
+
+=== FILE_END: index.html ===
+
+
+=== FILE_START: main.js (sha256:0818fa848e77) ===
+
+import * as settings from './settings.js';
+import * as perf from './perf.js';
+import { createEngine } from './engine.js';
+import { createCamera, loadStaticImage } from './camera.js';
+import * as capture from './capture.js';
+import { notify, initPreview, showPreview } from './ui.js';
+
+window.__auraBoot = true;
+const $ = (id) => document.getElementById(id);
+
+const video = $('video');
+const canvas = $('glCanvas');
+const viewport = $('viewport');
+const focusReticle = $('focusReticle');
+const shutterBtn = $('shutterBtn');
+const badge = $('liveBadge');
+const gridOverlay = $('gridOverlay');
+const screenFlash = $('screenFlash');
+const timerCountdown = $('timerCountdown');
+
+const quickDrawer = $('quickDrawer');
+const drawerToggle = $('drawerToggle');
+const flashToggle = $('flashToggle');
+const timerToggle = $('timerToggle');
+const mirrorToggle = $('mirrorToggle');
+const gridToggle = $('gridToggle');
+const dateToggle = $('dateToggle');
+const dateHud = $('dateHud');
+const liveToggle = $('liveToggle');
+const liveLabel = $('liveLabel');
+
+const evSlider = $('evSlider');
+const evValue = $('evValue');
+const evMinus = $('evMinus');
+const evPlus = $('evPlus');
+const evReset = $('evReset');
+const evHud = $('evHud');
+
+const wmToggle = $('wmToggle');
+const wmInput = $('wmInput');
+const wmCount = $('wmCount');
+const wmHud = $('wmHud');
+
+const shareBtn = $('shareBtn');
+const igStoryBtn = $('igStoryBtn');
+const downloadLink = $('downloadLink');
+const mediaContainer = $('mediaContainer');
+
+function formatEv(v) {
+  const n = Number(v) || 0;
+  const fixed = n.toFixed(1);
+  return `${n > 0 ? '+' : ''}${fixed} EV`;
+}
+
+function formatStampDate() {
+  const now = new Date();
+  const yy = String(now.getFullYear()).slice(-2);
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const dd = String(now.getDate()).padStart(2, '0');
+  return `'${yy} ${mm} ${dd}`;
+}
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function buildCompositeEngine(baseEngine, getState) {
+  if (!baseEngine) return null;
+  const workCanvas = document.createElement('canvas');
+  const workCtx = workCanvas.getContext('2d');
+
+  function renderFrameTo(targetCanvas) {
+    const src = baseEngine.canvas || canvas;
+    const w = src.width || 1280;
+    const h = src.height || 720;
+    if (workCanvas.width !== w || workCanvas.height !== h) {
+      workCanvas.width = w;
+      workCanvas.height = h;
+    }
+
+    const st = getState();
+    const pName = (perf.profile() && perf.profile().name) || 'high';
+    const isLow = pName === 'low';
+
+    workCtx.save();
+    workCtx.clearRect(0, 0, w, h);
+    if (st.mirror) {
+      workCtx.translate(w, 0);
+      workCtx.scale(-1, 1);
+    }
+
+    const evFactor = Math.max(0.5, Math.min(1.65, 1 + st.ev * 0.22));
+    const isPortrait = st.mode === 'portrait';
+    const evFilter = !isLow ? `brightness(${evFactor.toFixed(3)})` : '';
+
+    if (isPortrait && !isLow) {
+      const zoom = 1.06;
+      const fx = st.focusX;
+      const fy = st.focusY;
+      const ox = (0.5 - fx) * w * 0.08;
+      const oy = (0.5 - fy) * h * 0.08;
+
+      workCtx.save();
+      const blurPx = Math.max(4, Math.round(Math.min(w, h) * 0.012));
+      workCtx.filter = [`brightness(${(evFactor * 0.92).toFixed(3)})`, `blur(${blurPx}px)`].join(' ');
+      workCtx.drawImage(src, -w * (zoom - 1) / 2 + ox, -h * (zoom - 1) / 2 + oy, w * zoom, h * zoom);
+      workCtx.restore();
+
+      workCtx.save();
+      workCtx.beginPath();
+      workCtx.ellipse(fx * w, fy * h, w * 0.34, h * 0.34, 0, 0, Math.PI * 2);
+      workCtx.clip();
+      if (evFilter) workCtx.filter = evFilter;
+      workCtx.drawImage(src, 0, 0, w, h);
+      workCtx.restore();
+    } else {
+      if (evFilter) workCtx.filter = evFilter;
+      workCtx.drawImage(src, 0, 0, w, h);
+      if (isLow && Math.abs(st.ev) > 0.05) {
+        workCtx.filter = 'none';
+        if (st.ev > 0) {
+          workCtx.fillStyle = `rgba(255, 245, 220, ${Math.min(0.28, st.ev * 0.12)})`;
+          workCtx.fillRect(0, 0, w, h);
+        } else {
+          workCtx.fillStyle = `rgba(0, 0, 0, ${Math.min(0.36, Math.abs(st.ev) * 0.16)})`;
+          workCtx.fillRect(0, 0, w, h);
+        }
+      }
+    }
+
+    workCtx.filter = 'none';
+
+    const fontSize = Math.max(16, Math.round(Math.min(w, h) * 0.032));
+    workCtx.font = `700 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    workCtx.textBaseline = 'bottom';
+
+    if (st.date) {
+      const stamp = formatStampDate();
+      const margin = Math.round(fontSize * 0.9);
+      workCtx.textAlign = 'right';
+      workCtx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+      workCtx.fillText(stamp, w - margin + 1.5, h - margin + 1.5);
+      workCtx.fillStyle = '#f5a623';
+      workCtx.fillText(stamp, w - margin, h - margin);
+    }
+
+    if (st.wmEnabled && st.wmText && st.wmText.trim().length > 0) {
+      const text = st.wmText.trim().slice(0, 24);
+      const margin = Math.round(fontSize * 0.9);
+      workCtx.textAlign = 'left';
+      workCtx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+      workCtx.fillText(text, margin + 1.5, h - margin + 1.5);
+      workCtx.fillStyle = 'rgba(247, 248, 250, 0.92)';
+      workCtx.fillText(text, margin, h - margin);
+    }
+
+    workCtx.restore();
+
+    if (targetCanvas) {
+      targetCanvas.width = w;
+      targetCanvas.height = h;
+      const tCtx = targetCanvas.getContext('2d');
+      tCtx.clearRect(0, 0, w, h);
+      tCtx.drawImage(workCanvas, 0, 0, w, h);
+    }
+    return workCanvas;
+  }
+
+  return {
+    ...baseEngine,
+    get canvas() {
+      return renderFrameTo(null);
+    },
+    capturePhotoBlob(mimeType = 'image/jpeg', quality = 0.92) {
+      const outCanvas = renderFrameTo(document.createElement('canvas'));
+      return new Promise((resolve, reject) => {
+        outCanvas.toBlob(
+          (blob) => (blob ? resolve(blob) : reject(new Error('No se pudo exportar la foto'))),
+          mimeType,
+          quality
+        );
+      });
+    },
+    renderLiveFrame(destCanvas) {
+      renderFrameTo(destCanvas);
+    }
+  };
+}
+
+const baseEngine = createEngine({ canvas, video, notify });
+if (!baseEngine) {
+  notify('Este dispositivo no soporta WebGL.');
+} else {
+  const camera = createCamera(video, notify);
+  const saved = settings.load();
+
+  let isLive = saved.live;
+  let showDate = saved.date;
+  let showGrid = saved.grid;
+  let mode = saved.mode;
+  let ev = saved.ev;
+  let wmEnabled = saved.wmEnabled;
+  let wmText = saved.wmText;
+  let flash = saved.flash;
+  let timer = saved.timer;
+  let mirror = saved.mirror;
+  let torchOn = false;
+
+  let focusX = 0.5;
+  let focusY = 0.5;
+  let busy = false;
+  let isRecordingVideo = false;
+  let videoRecorder = null;
+  let videoChunks = [];
+  let hideTimer = null;
+  let reticleTimer = null;
+
+  const engine = buildCompositeEngine(baseEngine, () => ({
+    live: isLive,
+    date: showDate,
+    grid: showGrid,
+    mode,
+    ev,
+    wmEnabled,
+    wmText,
+    mirror,
+    focusX,
+    focusY
+  }));
+
+  async function setRearTorch(enable) {
+    try {
+      const stream = video && video.srcObject;
+      const track = stream && stream.getVideoTracks && stream.getVideoTracks()[0];
+      if (!track || !track.getCapabilities) return false;
+      const caps = track.getCapabilities();
+      if (!caps || !caps.torch) return false;
+      await track.applyConstraints({ advanced: [{ torch: Boolean(enable) }] });
+      torchOn = Boolean(enable);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function setEvValue(nextEv) {
+    const num = Number(nextEv);
+    const safe = Number.isFinite(num) ? Math.max(-2, Math.min(2, Math.round(num * 10) / 10)) : 0;
+    ev = safe;
+    applyEvVisual();
+    settings.set('ev', ev);
+  }
+
+  function applyFocusVisual(showReticle) {
+    const px = `${(focusX * 100).toFixed(1)}%`;
+    const py = `${(focusY * 100).toFixed(1)}%`;
+    if (viewport) {
+      viewport.style.setProperty('--focus-x', px);
+      viewport.style.setProperty('--focus-y', py);
+    }
+    if (focusReticle && showReticle) {
+      focusReticle.classList.add('visible');
+      clearTimeout(reticleTimer);
+      reticleTimer = setTimeout(() => {
+        focusReticle.classList.remove('visible');
+      }, 1100);
+    }
+  }
+
+  function applyCanvasVisuals() {
+    const pName = (perf.profile() && perf.profile().name) || 'high';
+    const isLow = pName === 'low';
+    const factor = Math.max(0.5, Math.min(1.65, 1 + ev * 0.22));
+    if (canvas) {
+      canvas.style.filter = !isLow ? `brightness(${factor.toFixed(3)})` : 'none';
+      canvas.style.transform = mirror ? 'scaleX(-1)' : 'none';
+    }
+  }
+
+  function applyEvVisual() {
+    const label = formatEv(ev);
+    if (evSlider) evSlider.value = String(ev);
+    if (evValue) evValue.textContent = label;
+    if (evHud) {
+      evHud.textContent = label;
+      evHud.classList.toggle('hidden', Math.abs(ev) < 0.05);
+    }
+    applyCanvasVisuals();
+  }
+
+  function syncPerfBody() {
+    const p = perf.profile();
+    if (p && p.name) {
+      document.body.dataset.perf = p.name;
+      if (p.name === 'low' && mode === 'portrait') {
+        notify('Perfil bajo activo: efecto Retrato suavizado para mantener fluidez.');
+      }
+    }
+    applyEvVisual();
+  }
+
+  syncPerfBody();
+  perf.onChange(syncPerfBody);
+
+  if (badge) {
+    badge.classList.remove('recording');
+    badge.style.display = 'none';
+    badge.style.visibility = 'hidden';
+  }
+
+  perf.setInfoProvider(baseEngine.info);
+  initPreview();
+
+  function applyLiveUi() {
+    if (liveLabel) liveLabel.textContent = isLive ? 'LIVE ON' : 'LIVE OFF';
+    liveToggle.classList.toggle('live-on', isLive);
+    shutterBtn.classList.toggle('live-mode', isLive && mode !== 'video');
+  }
+
+  function applyFlashUi() {
+    if (!flashToggle) return;
+    const labels = { off: '⚡ OFF', on: '⚡ ON', auto: '⚡ AUTO' };
+    flashToggle.textContent = labels[flash] || '⚡ OFF';
+    flashToggle.classList.toggle('active', flash !== 'off' || torchOn);
+  }
+
+  function applyTimerUi() {
+    if (!timerToggle) return;
+    timerToggle.textContent = timer === 0 ? 'OFF' : `${timer}s`;
+    timerToggle.classList.toggle('active', timer !== 0);
+  }
+
+  function applyMirrorUi() {
+    if (!mirrorToggle) return;
+    mirrorToggle.textContent = mirror ? 'ON' : 'OFF';
+    mirrorToggle.classList.toggle('active', mirror);
+    applyCanvasVisuals();
+  }
+
+  function applyGridUi() {
+    gridOverlay.classList.toggle('visible', showGrid);
+    gridToggle.textContent = showGrid ? 'ON' : 'OFF';
+    gridToggle.classList.toggle('active', showGrid);
+  }
+
+  function applyDateUi() {
+    dateToggle.textContent = showDate ? 'ON' : 'OFF';
+    dateToggle.classList.toggle('active', showDate);
+    if (dateHud) {
+      dateHud.textContent = formatStampDate();
+      dateHud.classList.toggle('hidden', !showDate);
+    }
+  }
+
+  function applyModeUi() {
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
+    if (viewport) {
+      viewport.classList.toggle('portrait-active', mode === 'portrait');
+    }
+    shutterBtn.classList.toggle('video-mode', mode === 'video');
+    shutterBtn.classList.toggle('live-mode', isLive && mode !== 'video');
+  }
+
+  function applyWatermarkUi() {
+    const clean = (wmText || '').slice(0, 24);
+    if (wmInput && wmInput.value !== clean) wmInput.value = clean;
+    if (wmCount) wmCount.textContent = `${clean.length}/24`;
+    if (wmToggle) {
+      wmToggle.textContent = wmEnabled ? 'ON' : 'OFF';
+      wmToggle.classList.toggle('active', wmEnabled);
+    }
+    if (wmHud) {
+      const hasText = wmEnabled && clean.trim().length > 0;
+      wmHud.textContent = hasText ? `WM: ${clean.trim()}` : '';
+      wmHud.classList.toggle('hidden', !hasText);
+    }
+  }
+
+  async function triggerFlashIfNeeded() {
+    const shouldFlash = flash === 'on' || (flash === 'auto' && ev < 0.2);
+    if (!shouldFlash) return;
+    const usedRearTorch = await setRearTorch(true);
+    if (!usedRearTorch && screenFlash) {
+      screenFlash.classList.add('active');
+    }
+    await sleep(220);
+    if (usedRearTorch && flash !== 'on') {
+      await setRearTorch(false);
+    }
+    if (screenFlash) {
+      screenFlash.classList.remove('active');
+    }
+  }
+
+  async function runCountdownIfNeeded() {
+    if (!timer || !timerCountdown) return;
+    for (let s = timer; s >= 1; s--) {
+      timerCountdown.textContent = String(s);
+      timerCountdown.classList.add('visible');
+      await sleep(950);
+    }
+    timerCountdown.classList.remove('visible');
+    timerCountdown.textContent = '';
+  }
+
+  function startVideoRecording() {
+    if (!canvas || typeof MediaRecorder === 'undefined') {
+      notify('La grabación de video no es compatible en este navegador.');
+      return;
+    }
+    const stream = canvas.captureStream ? canvas.captureStream(30) : null;
+    if (!stream) {
+      notify('No se pudo iniciar el flujo de video.');
+      return;
+    }
+    const mimeCandidates = [
+      'video/mp4;codecs=avc1',
+      'video/mp4',
+      'video/webm;codecs=vp9',
+      'video/webm'
+    ];
+    const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+    videoChunks = [];
+    videoRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+    videoRecorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) videoChunks.push(e.data);
+    };
+    videoRecorder.onstop = () => {
+      const blobType = mimeType || 'video/webm';
+      const blob = new Blob(videoChunks, { type: blobType });
+      const url = URL.createObjectURL(blob);
+      const vidEl = document.createElement('video');
+      vidEl.src = url;
+      vidEl.controls = true;
+      vidEl.autoplay = true;
+      vidEl.loop = true;
+      vidEl.playsInline = true;
+      if (mediaContainer) {
+        mediaContainer.innerHTML = '';
+        mediaContainer.appendChild(vidEl);
+      }
+      if (downloadLink) {
+        downloadLink.href = url;
+        downloadLink.download = blobType.includes('mp4') ? 'aura35-video.mp4' : 'aura35-video.webm';
+      }
+      const modal = $('previewModal');
+      if (modal) modal.style.display = 'flex';
+    };
+
+    videoRecorder.start(250);
+    isRecordingVideo = true;
+    shutterBtn.classList.add('video-recording');
+    if (badge) {
+      badge.textContent = '● GRABANDO VIDEO...';
+      badge.classList.add('recording');
+      badge.style.display = 'inline-flex';
+      badge.style.visibility = 'visible';
+    }
+  }
+
+  function stopVideoRecording() {
+    if (videoRecorder && isRecordingVideo) {
+      videoRecorder.stop();
+    }
+    isRecordingVideo = false;
+    shutterBtn.classList.remove('video-recording');
+    if (badge) {
+      badge.classList.remove('recording');
+      badge.style.display = 'none';
+      badge.style.visibility = 'hidden';
+    }
+  }
+
+  async function shareCurrentCapture(forInstagramStory = false) {
+    const href = downloadLink && downloadLink.href;
+    if (!href) return;
+    try {
+      const resp = await fetch(href);
+      const blob = await resp.blob();
+      const fileName = downloadLink.download || (blob.type.includes('video') ? 'aura35-clip.mp4' : 'aura35-foto.jpg');
+      const file = new File([blob], fileName, { type: blob.type || 'image/jpeg' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        await navigator.share({
+          files: [file],
+          title: 'AURA 35',
+          text: forInstagramStory ? 'Historia creada en AURA 35' : 'Capturado con AURA 35'
+        });
+        return;
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+
+    if (forInstagramStory) {
+      notify('Archivo listo para tu Historia de Instagram: descarga abierta.');
+      if (downloadLink) downloadLink.click();
+      setTimeout(() => {
+        window.location.href = 'instagram://story-camera';
+      }, 350);
+    } else if (navigator.share) {
+      try {
+        await navigator.share({ title: 'AURA 35', url: window.location.href });
+      } catch (_) {}
+    } else {
+      notify('Guarda el archivo y compártelo desde Instagram.');
+    }
+  }
+
+  if (typeof baseEngine.setPreset === 'function') baseEngine.setPreset(0);
+  applyLiveUi();
+  applyFlashUi();
+  applyTimerUi();
+  applyMirrorUi();
+  applyGridUi();
+  applyDateUi();
+  applyModeUi();
+  applyEvVisual();
+  applyWatermarkUi();
+  applyFocusVisual(false);
+
+  if (flashToggle) {
+    flashToggle.addEventListener('click', async () => {
+      const order = ['off', 'on', 'auto'];
+      flash = order[(order.indexOf(flash) + 1) % order.length];
+      if (flash === 'on') {
+        await setRearTorch(true);
+      } else {
+        await setRearTorch(false);
+      }
+      applyFlashUi();
+      settings.set('flash', flash);
+    });
+  }
+
+  if (timerToggle) {
+    timerToggle.addEventListener('click', () => {
+      const order = [0, 3, 10];
+      timer = order[(order.indexOf(timer) + 1) % order.length];
+      applyTimerUi();
+      settings.set('timer', timer);
+    });
+  }
+
+  if (mirrorToggle) {
+    mirrorToggle.addEventListener('click', () => {
+      mirror = !mirror;
+      applyMirrorUi();
+      settings.set('mirror', mirror);
+    });
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', () => shareCurrentCapture(false));
+  }
+
+  if (igStoryBtn) {
+    igStoryBtn.addEventListener('click', () => shareCurrentCapture(true));
+  }
+
+  if (viewport) {
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.hud-badges')) return;
+      const rect = viewport.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      focusX = Math.max(0.1, Math.min(0.9, (e.clientX - rect.left) / rect.width));
+      focusY = Math.max(0.1, Math.min(0.9, (e.clientY - rect.top) / rect.height));
+      applyFocusVisual(true);
+    });
+  }
+
+  if (evSlider) {
+    evSlider.addEventListener('input', (e) => {
+      setEvValue(e.target.value);
+    });
+  }
+
+  if (evMinus) {
+    evMinus.addEventListener('click', () => {
+      setEvValue(ev - 1.0);
+    });
+  }
+
+  if (evPlus) {
+    evPlus.addEventListener('click', () => {
+      setEvValue(ev + 1.0);
+    });
+  }
+
+  if (evReset) {
+    evReset.addEventListener('click', () => {
+      setEvValue(0);
+    });
+  }
+
+  if (wmToggle) {
+    wmToggle.addEventListener('click', () => {
+      wmEnabled = !wmEnabled;
+      applyWatermarkUi();
+      settings.set('wmEnabled', wmEnabled);
+    });
+  }
+
+  if (wmInput) {
+    wmInput.addEventListener('input', (e) => {
+      wmText = String(e.target.value || '').replace(/[\r\n]+/g, ' ').slice(0, 24);
+      applyWatermarkUi();
+      settings.set('wmText', wmText);
+    });
+  }
+
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (isRecordingVideo) stopVideoRecording();
+      const nextMode = btn.dataset.mode;
+      mode = (nextMode === 'portrait' || nextMode === 'video') ? nextMode : 'photo';
+      applyModeUi();
+      settings.set('mode', mode);
+      if (mode === 'portrait') {
+        applyFocusVisual(true);
+      }
+    });
+  });
+
+  liveToggle.addEventListener('click', () => {
+    isLive = !isLive;
+    applyLiveUi();
+    settings.set('live', isLive);
+  });
+
+  drawerToggle.addEventListener('click', () => {
+    const isOpen = quickDrawer.classList.toggle('open');
+    drawerToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  gridToggle.addEventListener('click', () => {
+    showGrid = !showGrid;
+    applyGridUi();
+    settings.set('grid', showGrid);
+  });
+
+  dateToggle.addEventListener('click', () => {
+    showDate = !showDate;
+    applyDateUi();
+    settings.set('date', showDate);
+  });
+
+  $('flipBtn').addEventListener('click', async () => {
+    if (busy || camera.isBusy() || isRecordingVideo) return;
+    await setRearTorch(false);
+    baseEngine.setStatic(null);
+    await camera.flip();
+  });
+
+  $('uploadInput').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file || busy) return;
+    try {
+      baseEngine.setStatic(await loadStaticImage(file, baseEngine.photoMaxSide()));
+    } catch (err) {
+      console.warn(err);
+      notify('No se pudo abrir la imagen.');
+    }
+  });
+
+  shutterBtn.addEventListener('click', async () => {
+    if (mode === 'video') {
+      if (isRecordingVideo) {
+        stopVideoRecording();
+      } else {
+        quickDrawer.classList.remove('open');
+        drawerToggle.setAttribute('aria-expanded', 'false');
+        await runCountdownIfNeeded();
+        await triggerFlashIfNeeded();
+        startVideoRecording();
+      }
+      return;
+    }
+
+    if (busy) return;
+    busy = true;
+    shutterBtn.disabled = true;
+    quickDrawer.classList.remove('open');
+    drawerToggle.setAttribute('aria-expanded', 'false');
+    if (focusReticle) focusReticle.classList.remove('visible');
+
+    try {
+      await runCountdownIfNeeded();
+      await triggerFlashIfNeeded();
+
+      if (isLive && !baseEngine.hasStatic()) {
+        try {
+          showPreview(await capture.live({
+            canvas,
+            engine,
+            onStart: () => {
+              liveToggle.classList.add('recording');
+              if (badge) {
+                badge.textContent = '● GRABANDO LIVE...';
+                badge.classList.add('recording');
+                badge.style.display = 'inline-flex';
+                badge.style.visibility = 'visible';
+              }
+            }
+          }));
+        } catch (err) {
+          if (err.fallback) {
+            notify('No se pudo iniciar la grabación. Se guardará una foto.');
+            showPreview(await capture.photo(engine));
+          } else {
+            console.error(err);
+            notify('No se pudo grabar el clip.');
+          }
+        } finally {
+          liveToggle.classList.remove('recording');
+          if (badge) {
+            badge.classList.remove('recording');
+            badge.style.display = 'none';
+            badge.style.visibility = 'hidden';
+          }
+        }
+      } else {
+        showPreview(await capture.photo(engine));
+      }
+    } catch (err) {
+      console.error(err);
+      notify('No se pudo capturar la foto.');
+    } finally {
+      busy = false;
+      shutterBtn.disabled = false;
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (isRecordingVideo) stopVideoRecording();
+      setRearTorch(false);
+      baseEngine.setPaused(true);
+      hideTimer = setTimeout(() => camera.stop(), 15000);
+    } else {
+      clearTimeout(hideTimer);
+      baseEngine.setPaused(false);
+      if (!camera.isActive() && !baseEngine.hasStatic() && !busy) camera.start();
+    }
+  });
+
+  baseEngine.start();
+  camera.start();
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(reg => reg.update().catch(() => {}))
+      .catch(e => console.warn('SW no registrado', e));
+  });
+}
+
+
+=== FILE_END: main.js ===
+
+
+=== FILE_START: settings.js (sha256:8d155d065cb4) ===
+
+const KEY = 'aura35:settings';
+const DEFAULTS = {
+  v: 5,
+  live: true,
+  date: false,
+  grid: false,
+  mode: 'photo',
+  ev: 0,
+  wmEnabled: false,
+  wmText: '',
+  flash: 'off',
+  timer: 0,
+  mirror: false
+};
+let state = { ...DEFAULTS };
+
+const VALID_FLASH = new Set(['off', 'on', 'auto']);
+const VALID_TIMER = new Set([0, 3, 10]);
+
+function sanitizeText(val) {
+  if (typeof val !== 'string') return '';
+  return val.replace(/[\r\n]+/g, ' ').slice(0, 24);
+}
+
+function sanitizeEv(val) {
+  const num = Number(val);
+  if (!Number.isFinite(num)) return 0;
+  const clamped = Math.max(-2, Math.min(2, num));
+  return Math.round(clamped * 10) / 10;
+}
+
+function sanitize(p) {
+  const out = {};
+  if (!p || typeof p !== 'object') return out;
+  if (typeof p.live === 'boolean') out.live = p.live;
+  if (typeof p.date === 'boolean') out.date = p.date;
+  if (typeof p.grid === 'boolean') out.grid = p.grid;
+  if (p.mode === 'photo' || p.mode === 'portrait' || p.mode === 'video') out.mode = p.mode;
+  if (p.ev !== undefined) out.ev = sanitizeEv(p.ev);
+  if (typeof p.wmEnabled === 'boolean') out.wmEnabled = p.wmEnabled;
+  if (p.wmText !== undefined) out.wmText = sanitizeText(p.wmText);
+  if (typeof p.flash === 'string' && VALID_FLASH.has(p.flash)) out.flash = p.flash;
+  if (p.timer !== undefined && VALID_TIMER.has(Number(p.timer))) out.timer = Number(p.timer);
+  if (typeof p.mirror === 'boolean') out.mirror = p.mirror;
+  return out;
+}
+
+export function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) state = { ...DEFAULTS, ...sanitize(JSON.parse(raw)) };
+  } catch (e) { /* sin almacenamiento: se usan valores por defecto */ }
+  return { ...state };
+}
+
+export function set(key, value) {
+  if (key === 'ev') value = sanitizeEv(value);
+  if (key === 'wmText') value = sanitizeText(value);
+  state[key] = value;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignorado */ }
+}
+
+
+=== FILE_END: settings.js ===
+
+
+=== FILE_START: sw.js (sha256:bff0489fe12f) ===
+
+const CACHE_VERSION = 'aura35-v0.9.0';
+const ASSETS = [
+  './',
+  './index.html',
+  './tokens.css',
+  './glass.css',
+  './app.css',
+  './main.js',
+  './engine.js',
+  './camera.js',
+  './capture.js',
+  './perf.js',
+  './settings.js',
+  './ui.js',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png'
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(CACHE_VERSION)
+      .then(c => c.addAll(ASSETS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_VERSION).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  e.respondWith(
+    fetch(req)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_VERSION).then(c => c.put(req, copy)).catch(() => {});
+        return res;
+      })
+      .catch(() => caches.match(req).then(hit => hit || caches.match('./index.html')))
+  );
+});
+
+
+=== FILE_END: sw.js ===
