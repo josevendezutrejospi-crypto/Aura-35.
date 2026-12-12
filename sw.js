@@ -1,9 +1,10 @@
-// Subir CACHE_VERSION en cada release para invalidar la caché anterior
-const CACHE_VERSION = 'aura35-v0.2.1';
+const CACHE_VERSION = 'aura35-v0.3.0';
 const ASSETS = [
   './',
   './index.html',
-  './css/app.css',
+  './tokens.css',
+  './glass.css',
+  './app.css',
   './main.js',
   './engine.js',
   './camera.js',
@@ -18,7 +19,11 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE_VERSION)
+      .then(c => c.addAll(ASSETS))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {
