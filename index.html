@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AURA 35 — Cámara Cinematográfica</title>
+  <title>AURA 35</title>
   <meta name="theme-color" content="#040507" />
-  <link rel="manifest" href="./manifest.webmanifest?v=080" />
+  <link rel="manifest" href="./manifest.webmanifest?v=090" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="AURA 35" />
-  <link rel="stylesheet" href="./tokens.css?v=080" />
-  <link rel="stylesheet" href="./glass.css?v=080" />
-  <link rel="stylesheet" href="./app.css?v=080" />
+  <link rel="stylesheet" href="./tokens.css?v=090" />
+  <link rel="stylesheet" href="./glass.css?v=090" />
+  <link rel="stylesheet" href="./app.css?v=090" />
 </head>
 <body>
   <div id="screenFlash" class="screen-flash" aria-hidden="true"></div>
@@ -21,11 +21,8 @@
   <div class="app-shell">
     <header class="top-bar">
       <div class="top-left-group">
-        <button id="fxDrawerToggle" class="pill-btn glass-surface" type="button" aria-expanded="false" aria-controls="fxDrawer">
-          ✦ Filtros
-        </button>
         <div class="brand">AURA <span>35</span></div>
-        <span class="ver-pill">v0.8</span>
+        <span class="ver-pill">v0.9</span>
       </div>
       <div class="top-actions">
         <button id="flashToggle" class="pill-btn glass-surface" type="button" title="Flash trasero / interactivo">⚡ OFF</button>
@@ -38,29 +35,6 @@
         </button>
       </div>
     </header>
-
-    <section id="fxDrawer" class="fx-drawer glass-surface" aria-label="Filtros, Belleza, B&N Elegante, 2000s y Tendencias">
-      <div class="fx-header">
-        <span class="fx-title">Filtros · Belleza · B&amp;N · 2000s · Tendencias</span>
-        <button id="fxResetBtn" class="pill-btn glass-surface" type="button">Original</button>
-      </div>
-      <div id="fxCats" class="fx-cats" role="tablist" aria-label="Categorías de filtros">
-        <button class="fx-cat-btn active" data-cat="all" type="button">Todos (22)</button>
-        <button class="fx-cat-btn" data-cat="beauty" type="button">Belleza &amp; Pestañas</button>
-        <button class="fx-cat-btn" data-cat="bw" type="button">B&amp;N Elegante</button>
-        <button class="fx-cat-btn" data-cat="y2k" type="button">2000s / Digicam</button>
-        <button class="fx-cat-btn" data-cat="retro" type="button">Retro / 90s</button>
-        <button class="fx-cat-btn" data-cat="trend" type="button">Tendencias</button>
-      </div>
-      <div id="fxGrid" class="fx-grid"></div>
-      <div class="fx-intensity-row">
-        <span>Intensidad del filtro</span>
-        <div class="ev-controls">
-          <input id="fxLevelSlider" class="ev-slider" type="range" min="0" max="100" step="5" value="80" aria-label="Intensidad del filtro" />
-          <span id="fxIntensityVal" class="ev-val">80%</span>
-        </div>
-      </div>
-    </section>
 
     <section id="quickDrawer" class="quick-drawer glass-surface" aria-label="Ajustes rápidos">
       <div class="drawer-row">
@@ -106,7 +80,7 @@
       </div>
 
       <div class="drawer-note">
-        Toca el visor para enfocar/exponer. En ORIGINAL la foto sale limpia sin filtros ni sellos iniciales.
+        Toca el visor para enfocar/exponer. Modos activos: Foto, Retrato, Video y LIVE.
       </div>
     </section>
 
@@ -122,7 +96,6 @@
         <canvas id="glCanvas"></canvas>
         <div class="hud-badges">
           <div class="hud-group-left">
-            <span id="fxHud" class="hud-tag fx-tag hidden"></span>
             <span id="evHud" class="hud-tag hidden">0.0 EV</span>
             <span id="wmHud" class="hud-tag hidden"></span>
           </div>
@@ -136,27 +109,10 @@
     <div id="liveBadge" class="live-indicator">● GRABANDO...</div>
 
     <footer class="bottom-panel">
-      <div id="originalPopover" class="original-popover glass-surface" aria-label="Opciones de Original">
-        <button id="origPureBtn" class="pill-btn glass-surface" type="button">Foto sin filtros</button>
-        <button id="origTorchPulseBtn" class="pill-btn glass-surface" type="button">Flash trasero ✦</button>
-        <button id="origResetAllBtn" class="pill-btn glass-surface" type="button">Limpiar todo</button>
-      </div>
-
       <div class="mode-switch glass-surface" role="tablist" aria-label="Modo de captura">
         <button class="mode-btn active" data-mode="photo" type="button">FOTO</button>
         <button class="mode-btn" data-mode="portrait" type="button">RETRATO</button>
         <button class="mode-btn" data-mode="video" type="button">VIDEO</button>
-      </div>
-
-      <div class="presets" id="presetBar">
-        <button class="preset-btn active" data-preset="-1" type="button">
-          <span>ORIGINAL</span>
-          <span id="originalChevron" aria-hidden="true">▾</span>
-        </button>
-        <button class="preset-btn" data-preset="0" type="button">PORTRA 400</button>
-        <button class="preset-btn" data-preset="1" type="button">CINE 800T</button>
-        <button class="preset-btn" data-preset="2" type="button">SUPER 8</button>
-        <button class="preset-btn" data-preset="3" type="button">NOIR 400</button>
       </div>
 
       <div class="shutter-row">
@@ -175,7 +131,6 @@
   <div id="previewModal">
     <div id="mediaContainer"></div>
     <div class="modal-toolbar">
-      <button id="aiEnhanceBtn" class="btn-accent-outline" type="button">✦ Mejorar IA</button>
       <button id="shareBtn" class="btn-secondary" type="button">Compartir</button>
       <button id="igStoryBtn" class="btn-secondary" type="button">Historia IG</button>
     </div>
@@ -216,6 +171,6 @@
     }, 3500);
   })();
   </script>
-  <script type="module" src="./main.js?v=080"></script>
+  <script type="module" src="./main.js?v=090"></script>
 </body>
 </html>

@@ -46,7 +46,7 @@ html, body {
 .brand {
   font-weight: 800;
   letter-spacing: 0.11em;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -121,133 +121,6 @@ html, body {
   opacity: 1;
 }
 
-/* Cajón superior izquierdo de Filtros, Belleza/Pestañas, B&N Elegante, 2000s y Tendencias */
-.fx-drawer {
-  position: fixed;
-  left: 12px;
-  right: 12px;
-  top: calc(56px + env(safe-area-inset-top));
-  max-width: 540px;
-  margin: 0 auto;
-  padding: 13px 14px;
-  border-radius: var(--radius-card);
-  z-index: 34;
-  opacity: 0;
-  transform: translateY(-10px) scale(0.97);
-  pointer-events: none;
-  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.fx-drawer.open {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-}
-
-.fx-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 9px;
-}
-
-.fx-title {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  text-transform: uppercase;
-}
-
-.fx-cats {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 8px;
-  margin-bottom: 9px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.fx-cats::-webkit-scrollbar {
-  display: none;
-}
-
-.fx-cat-btn {
-  flex: 0 0 auto;
-  padding: 5px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-muted);
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.fx-cat-btn.active {
-  background: var(--text-primary);
-  color: #07080a;
-  border-color: var(--text-primary);
-}
-
-.fx-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  max-height: 214px;
-  overflow-y: auto;
-  padding-right: 2px;
-}
-
-.fx-chip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  padding: 7px 6px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
-  font-size: 10.5px;
-  font-weight: 600;
-  text-align: center;
-  cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
-}
-
-.fx-chip:active {
-  transform: scale(0.96);
-}
-
-.fx-chip.active {
-  border-color: var(--accent);
-  background: rgba(245, 191, 79, 0.22);
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.fx-swatch {
-  width: 100%;
-  height: 24px;
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
-.fx-intensity-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 12px;
-}
-
 .viewport-wrap {
   position: relative;
   flex: 1;
@@ -287,7 +160,6 @@ html, body {
   pointer-events: none;
 }
 
-/* Flash interactivo de pantalla / iluminación */
 .screen-flash {
   position: fixed;
   inset: 0;
@@ -302,7 +174,6 @@ html, body {
   opacity: 0.95;
 }
 
-/* Cuenta regresiva de temporizador */
 .timer-countdown {
   position: absolute;
   inset: 0;
@@ -322,7 +193,6 @@ html, body {
   display: flex;
 }
 
-/* Simulación visual de profundidad en modo Retrato */
 .viewport.portrait-active canvas {
   transform: scale(1.035);
   transform-origin: var(--focus-x, 50%) var(--focus-y, 50%);
@@ -357,7 +227,6 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
   opacity: 0.35;
 }
 
-/* Retícula de enfoque y exposición estilo iPhone */
 .focus-reticle {
   position: absolute;
   width: 70px;
@@ -444,10 +313,6 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
 
 .hud-tag.date-tag {
   color: var(--accent);
-}
-
-.hud-tag.fx-tag {
-  color: #8fd3ff;
 }
 
 .hud-tag.hidden {
@@ -592,25 +457,9 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 4px 14px 12px;
+  gap: 10px;
+  padding: 6px 14px 14px;
   z-index: 30;
-}
-
-/* Submenú desplegable junto a ORIGINAL ▾ en la zona del obturador */
-.original-popover {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  padding: 6px 10px;
-  border-radius: var(--radius-pill);
-  align-self: center;
-}
-
-.original-popover.open {
-  display: inline-flex;
 }
 
 .mode-switch {
@@ -628,7 +477,7 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.07em;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -637,41 +486,6 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
 .mode-btn.active {
   background: rgba(255, 255, 255, 0.22);
   color: var(--text-primary);
-}
-
-.presets {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 2px 0;
-}
-
-.presets::-webkit-scrollbar {
-  display: none;
-}
-
-.preset-btn {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-glass);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-muted);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-}
-
-.preset-btn.active {
-  background: var(--text-primary);
-  color: #07080a;
-  border-color: var(--text-primary);
 }
 
 .shutter-row {
@@ -782,8 +596,7 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
 }
 
 .btn-primary,
-.btn-secondary,
-.btn-accent-outline {
+.btn-secondary {
   padding: 9px 15px;
   border-radius: var(--radius-pill);
   font-size: 12px;
@@ -796,12 +609,6 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
 .btn-primary {
   background: var(--accent);
   color: #07080a;
-}
-
-.btn-accent-outline {
-  background: rgba(245, 191, 79, 0.16);
-  color: var(--accent);
-  border: 1px solid rgba(245, 191, 79, 0.45);
 }
 
 .btn-secondary {
