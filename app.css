@@ -675,3 +675,178 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
 .glass-level-row { align-items: center; }
 .glass-level-row .ev-slider { flex: 1; min-width: 90px; accent-color: var(--accent); }
 .glass-level-row strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+
+/* AURA 35 — Liquid Glass Gold art direction */
+:root{
+  --accent:#f6d36f;
+  --live-active:#f8d77d;
+  --border-glass:rgba(255,235,183,.34);
+  --border-glass-strong:rgba(255,225,151,.72);
+  --bg-surface-solid:#171820;
+  --text-primary:#fffdf6;
+  --text-muted:#d7d0bd;
+  --glass-blur:30px;
+  --glass-saturate:190%;
+}
+body{
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(130,91,158,.20),transparent 38%),
+    radial-gradient(ellipse at 100% 25%,rgba(72,111,150,.16),transparent 42%),
+    #050609;
+}
+.app-shell{background:transparent}
+.top-bar{
+  padding-top:max(10px,env(safe-area-inset-top));
+}
+.brand{
+  color:#fff8e7;
+  text-shadow:0 0 14px rgba(246,211,111,.26);
+  letter-spacing:.16em;
+}
+.brand span{color:#f4cf70;text-shadow:0 0 12px rgba(246,211,111,.55)}
+.ver-pill{
+  color:#ffe39a;
+  background:linear-gradient(135deg,rgba(255,225,151,.22),rgba(255,255,255,.06));
+  border-color:rgba(255,218,129,.58);
+  box-shadow:0 0 18px rgba(246,211,111,.14),inset 0 1px rgba(255,255,255,.42);
+}
+.glass-surface{
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.055) 44%,rgba(245,207,125,.075)),
+    rgba(20,23,32,.48);
+  border:1px solid rgba(255,235,190,.34);
+  box-shadow:
+    0 14px 38px rgba(0,0,0,.42),
+    inset 0 1.2px 1px rgba(255,255,255,.45),
+    inset 0 -1px 1px rgba(255,218,145,.16),
+    0 0 18px rgba(246,211,111,.07);
+}
+.glass-surface::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(112deg,rgba(255,255,255,.18),transparent 26%,transparent 70%,rgba(255,225,151,.09));
+  opacity:.8;
+}
+.pill-btn,.icon-btn,.mode-btn{isolation:isolate}
+.pill-btn.active,.pill-btn.live-on{
+  color:#ffe39a;
+  border-color:rgba(255,219,130,.82);
+  background:linear-gradient(135deg,rgba(255,225,151,.24),rgba(255,255,255,.07));
+  box-shadow:0 0 18px rgba(246,211,111,.16),inset 0 1px rgba(255,255,255,.38);
+}
+.viewport{
+  border-color:rgba(255,224,153,.38);
+  box-shadow:
+    0 22px 54px rgba(0,0,0,.76),
+    inset 0 1.5px 1.5px rgba(255,255,255,.22),
+    0 0 26px rgba(246,211,111,.10);
+}
+.bottom-panel{
+  padding-bottom:max(14px,calc(env(safe-area-inset-bottom) + 10px));
+  gap:12px;
+}
+.mode-switch{
+  width:min(94vw,390px);
+  max-width:390px;
+  display:flex;
+  overflow-x:auto;
+  overflow-y:hidden;
+  white-space:nowrap;
+  justify-content:flex-start;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  touch-action:pan-x;
+  padding:5px;
+  gap:4px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.045) 48%,rgba(245,207,125,.10)),
+    rgba(20,23,32,.56);
+  border:1px solid rgba(255,230,177,.42);
+  box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.44),0 0 24px rgba(246,211,111,.12);
+}
+.mode-switch::-webkit-scrollbar{display:none}
+.mode-btn{
+  flex:0 0 auto;
+  min-width:82px;
+  padding:10px 17px;
+  border-radius:999px;
+  scroll-snap-align:center;
+  color:rgba(255,250,232,.72);
+  font-size:11px;
+  letter-spacing:.12em;
+  transition:background .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.mode-btn.active{
+  color:#fff4cc;
+  background:linear-gradient(135deg,rgba(255,231,169,.34),rgba(255,255,255,.12) 52%,rgba(246,211,111,.20));
+  border:1px solid rgba(255,232,175,.56);
+  box-shadow:0 0 22px rgba(246,211,111,.20),inset 0 1px rgba(255,255,255,.52),inset 0 -1px rgba(255,219,130,.18);
+  text-shadow:0 0 12px rgba(255,225,151,.42);
+  transform:translateY(-1px);
+}
+.shutter{
+  border-color:rgba(255,246,219,.96);
+  box-shadow:0 0 0 4px rgba(255,225,151,.13),0 8px 28px rgba(0,0,0,.48);
+}
+.shutter-inner{
+  background:linear-gradient(145deg,#fff9e8,#e9d7a8);
+  box-shadow:inset 0 1px 2px white,0 2px 12px rgba(0,0,0,.25);
+}
+.shutter.video-mode .shutter-inner,
+.shutter.video-recording .shutter-inner{background:linear-gradient(145deg,#ff776e,#d92532)}
+.shutter.live-mode .shutter-inner{background:linear-gradient(145deg,#fff1bd,#e5b84d)}
+.icon-btn{
+  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.04)),rgba(19,23,32,.5);
+  box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.4),0 0 14px rgba(246,211,111,.09);
+}
+.quick-drawer{
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.055) 45%,rgba(246,211,111,.08)),
+    rgba(17,20,29,.82);
+  border:1px solid rgba(255,229,172,.4);
+  box-shadow:0 24px 70px rgba(0,0,0,.56),inset 0 1px rgba(255,255,255,.42),0 0 28px rgba(246,211,111,.10);
+}
+.drawer-row{color:#fff8e7}
+.drawer-row + .drawer-row,.wm-box{border-color:rgba(255,231,185,.15)}
+.ev-val,.glass-pct,.date-tag{color:#f6d36f}
+.ev-slider{accent-color:#f6d36f}
+.wm-input{
+  background:rgba(5,7,12,.56);
+  border-color:rgba(255,231,185,.28);
+}
+.live-indicator{
+  color:#fff8e7;
+  background:rgba(171,39,43,.88);
+  border:1px solid rgba(255,235,190,.32);
+  box-shadow:0 8px 28px rgba(0,0,0,.32),0 0 18px rgba(255,80,70,.18);
+}
+#previewModal{
+  background:rgba(5,6,10,.88);
+  backdrop-filter:blur(26px) saturate(170%);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+}
+.btn-primary,.btn-secondary{
+  border-radius:999px;
+  border:1px solid rgba(255,231,185,.4);
+  box-shadow:inset 0 1px rgba(255,255,255,.4),0 8px 24px rgba(0,0,0,.3);
+}
+.btn-primary{background:linear-gradient(135deg,#ffe9a8,#cda64d);color:#211a0b}
+@media(max-width:380px){
+  .mode-switch{width:calc(100vw - 36px)}
+  .mode-btn{min-width:76px;padding-inline:13px}
+  .top-actions{gap:3px}
+  .pill-btn{padding-inline:8px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mode-btn,.glass-surface{transition:none}
+}
+
+.mode-switch{scroll-behavior:smooth}
+.mode-btn{user-select:none;-webkit-user-select:none}
+#liveStillDownload{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;text-decoration:none;font-size:13px;color:var(--text-primary)}

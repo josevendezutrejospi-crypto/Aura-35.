@@ -1,7 +1,7 @@
 // Avisos, vista previa y guardado/compartir
 const $ = (id) => document.getElementById(id);
 
-let currentUrl = null, currentBlob = null, currentName = '';
+let currentUrl = null, currentBlob = null, currentName = '', stillUrl = null;
 
 export function notify(msg) {
   const n = document.createElement('div');
@@ -13,6 +13,8 @@ export function notify(msg) {
 
 export function releasePreview() {
   if (currentUrl) URL.revokeObjectURL(currentUrl);
+  if (stillUrl) URL.revokeObjectURL(stillUrl);
+  stillUrl = null;
   currentUrl = null;
   currentBlob = null;
   $('mediaContainer').innerHTML = '';
@@ -30,6 +32,19 @@ export function showPreview({ blob, name, isVideo }) {
   const dl = $('downloadLink');
   dl.href = currentUrl;
   dl.download = name;
+
+  let stillLink = $('liveStillDownload');
+  if (stillLink) stillLink.remove();
+  if (arguments[0] && arguments[0].stillBlob) {
+    stillUrl = URL.createObjectURL(arguments[0].stillBlob);
+    stillLink = document.createElement('a');
+    stillLink.id = 'liveStillDownload';
+    stillLink.className = 'btn-secondary';
+    stillLink.href = stillUrl;
+    stillLink.download = arguments[0].stillName || 'aura35-live.jpg';
+    stillLink.textContent = 'Guardar foto fija';
+    $('previewModal').querySelector('.modal-actions').prepend(stillLink);
+  }
   $('previewModal').style.display = 'flex';
 }
 

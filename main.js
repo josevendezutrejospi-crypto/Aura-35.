@@ -376,7 +376,11 @@ if (!baseEngine) {
 
   function applyModeUi() {
     document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.mode === mode);
+      const active = btn.dataset.mode === mode;
+      btn.classList.toggle('active', active);
+      if (active && btn.scrollIntoView) {
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
     });
     if (viewport) {
       viewport.classList.toggle('portrait-active', mode === 'portrait');
@@ -647,7 +651,7 @@ if (!baseEngine) {
     btn.addEventListener('click', () => {
       if (isRecordingVideo) stopVideoRecording();
       const nextMode = btn.dataset.mode;
-      mode = (nextMode === 'portrait' || nextMode === 'video') ? nextMode : 'photo';
+      mode = ['portrait', 'video', 'live'].includes(nextMode) ? nextMode : 'photo';
       applyModeUi();
       settings.set('mode', mode);
       if (mode === 'portrait') {
@@ -723,7 +727,7 @@ if (!baseEngine) {
       await runCountdownIfNeeded();
       await triggerFlashIfNeeded();
 
-      if (isLive && !baseEngine.hasStatic()) {
+      if ((mode === 'live' || isLive) && !baseEngine.hasStatic()) {
         try {
           showPreview(await capture.live({
             canvas,

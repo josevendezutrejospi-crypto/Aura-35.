@@ -36,3 +36,13 @@ No abras `index.html` directamente como `file://`: los navegadores normalmente b
 
 ## Seguridad y privacidad
 El vídeo se procesa en el navegador y no se envía a un servidor. La cámara y el micrófono solo se solicitan después de pulsar el botón de activación.
+
+
+## AURA 35 Liquid Glass Gold (v0.9.4)
+- Interfaz actualizada a Liquid Glass oscuro con acentos dorados/amarillos.
+- Selector horizontal táctil con Foto, Retrato, Video y Live.
+- El modo activo se centra suavemente y se ilumina con cristal dorado.
+- En el modo Live se exportan dos archivos: clip de movimiento y foto fija acompañante.
+
+### Nota sobre Live Photo de Apple
+Una PWA no puede crear ni guardar directamente un activo Live Photo nativo en la fototeca de iOS. Apple requiere un par de recursos con metadatos de emparejamiento y la integración de Fotos/AVFoundation que no está expuesta a una página web. Esta versión ofrece una pareja JPG + vídeo descargable/compartible, no un Live Photo nativo. En Android y otros navegadores el vídeo puede ser WebM según soporte.
