@@ -23,9 +23,9 @@ html, body {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
   background:
-    radial-gradient(circle at 16% 10%, rgba(245, 191, 79, 0.16) 0%, transparent 46%),
-    radial-gradient(circle at 85% 15%, rgba(125, 185, 255, 0.16) 0%, transparent 50%),
-    radial-gradient(circle at 50% 0%, #1c2230 0%, var(--bg-bar) 74%);
+    radial-gradient(circle at 15% 12%, rgba(255, 79, 216, calc(0.06 + var(--graffiti-mix) * 0.24)) 0%, transparent 46%),
+    radial-gradient(circle at 84% 16%, rgba(118, 196, 255, calc(0.08 + var(--glass-mix) * 0.22)) 0%, transparent 52%),
+    radial-gradient(circle at 50% 0%, #1d2434 0%, var(--bg-bar) 74%);
 }
 
 .top-bar {
@@ -44,7 +44,7 @@ html, body {
 }
 
 .brand {
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0.11em;
   font-size: 13px;
   white-space: nowrap;
@@ -52,6 +52,12 @@ html, body {
 
 .brand span {
   color: var(--accent);
+}
+
+body[data-style-mode="graffiti"] .brand {
+  font-family: "Arial Black", Impact, "Segoe UI Black", sans-serif;
+  letter-spacing: 0.06em;
+  text-shadow: 2px 2px 0 rgba(255, 79, 216, 0.75);
 }
 
 .ver-pill {
@@ -121,6 +127,52 @@ html, body {
   opacity: 1;
 }
 
+/* Barra deslizable Graffiti <-> Liquid Glass Extremo */
+.glass-slider-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 4px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  z-index: 28;
+}
+
+.glass-end-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.glass-end-label.graffiti {
+  color: var(--graffiti-accent);
+}
+
+.glass-end-label.liquid {
+  color: #8fd8ff;
+}
+
+.glass-range {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  accent-color: #8fd8ff;
+  cursor: pointer;
+}
+
+.glass-pct {
+  min-width: 40px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
 .viewport-wrap {
   position: relative;
   flex: 1;
@@ -142,8 +194,11 @@ html, body {
   border-radius: var(--radius-card);
   overflow: hidden;
   background: #040507;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.78), inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
+  border: 1.5px solid rgba(255, 255, 255, calc(0.18 + var(--glass-mix) * 0.24));
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.8),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, calc(0.15 + var(--glass-mix) * 0.3)),
+    0 0 0 1px rgba(255, 79, 216, calc(var(--graffiti-mix) * 0.28));
 }
 
 .viewport video,
@@ -457,7 +512,7 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   padding: 6px 14px 14px;
   z-index: 30;
 }

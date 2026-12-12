@@ -1,6 +1,6 @@
 const KEY = 'aura35:settings';
 const DEFAULTS = {
-  v: 5,
+  v: 6,
   live: true,
   date: false,
   grid: false,
@@ -10,7 +10,8 @@ const DEFAULTS = {
   wmText: '',
   flash: 'off',
   timer: 0,
-  mirror: false
+  mirror: false,
+  glassLevel: 75
 };
 let state = { ...DEFAULTS };
 
@@ -29,6 +30,12 @@ function sanitizeEv(val) {
   return Math.round(clamped * 10) / 10;
 }
 
+function sanitizeGlass(val) {
+  const num = Number(val);
+  if (!Number.isFinite(num)) return 75;
+  return Math.max(0, Math.min(100, Math.round(num)));
+}
+
 function sanitize(p) {
   const out = {};
   if (!p || typeof p !== 'object') return out;
@@ -42,6 +49,7 @@ function sanitize(p) {
   if (typeof p.flash === 'string' && VALID_FLASH.has(p.flash)) out.flash = p.flash;
   if (p.timer !== undefined && VALID_TIMER.has(Number(p.timer))) out.timer = Number(p.timer);
   if (typeof p.mirror === 'boolean') out.mirror = p.mirror;
+  if (p.glassLevel !== undefined) out.glassLevel = sanitizeGlass(p.glassLevel);
   return out;
 }
 
@@ -56,6 +64,7 @@ export function load() {
 export function set(key, value) {
   if (key === 'ev') value = sanitizeEv(value);
   if (key === 'wmText') value = sanitizeText(value);
+  if (key === 'glassLevel') value = sanitizeGlass(value);
   state[key] = value;
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignorado */ }
 }

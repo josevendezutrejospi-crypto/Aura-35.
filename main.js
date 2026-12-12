@@ -29,6 +29,9 @@ const dateHud = $('dateHud');
 const liveToggle = $('liveToggle');
 const liveLabel = $('liveLabel');
 
+const glassSlider = $('glassSlider');
+const glassPct = $('glassPct');
+
 const evSlider = $('evSlider');
 const evValue = $('evValue');
 const evMinus = $('evMinus');
@@ -204,6 +207,7 @@ if (!baseEngine) {
   let flash = saved.flash;
   let timer = saved.timer;
   let mirror = saved.mirror;
+  let glassLevel = saved.glassLevel;
   let torchOn = false;
 
   let focusX = 0.5;
@@ -227,6 +231,24 @@ if (!baseEngine) {
     focusX,
     focusY
   }));
+
+  function applyGlassSliderUi() {
+    const clamped = Math.max(0, Math.min(100, Number(glassLevel) || 0));
+    const mix = clamped / 100;
+    const graffitiMix = 1 - mix;
+    const root = document.documentElement;
+
+    root.style.setProperty('--glass-mix', mix.toFixed(3));
+    root.style.setProperty('--graffiti-mix', graffitiMix.toFixed(3));
+    root.style.setProperty('--glass-blur', `${Math.round(8 + mix * 32)}px`);
+    root.style.setProperty('--glass-saturate', `${Math.round(130 + mix * 120)}%`);
+    root.style.setProperty('--glass-opacity', (0.76 - mix * 0.36).toFixed(3));
+    root.style.setProperty('--glass-spec-opacity', (0.45 + mix * 0.55).toFixed(3));
+
+    document.body.dataset.styleMode = clamped < 35 ? 'graffiti' : (clamped >= 80 ? 'liquid-extreme' : 'liquid');
+    if (glassSlider && Number(glassSlider.value) !== clamped) glassSlider.value = String(clamped);
+    if (glassPct) glassPct.textContent = `${clamped}%`;
+  }
 
   async function setRearTorch(enable) {
     try {
@@ -511,6 +533,7 @@ if (!baseEngine) {
   }
 
   if (typeof baseEngine.setPreset === 'function') baseEngine.setPreset(0);
+  applyGlassSliderUi();
   applyLiveUi();
   applyFlashUi();
   applyTimerUi();
@@ -521,6 +544,14 @@ if (!baseEngine) {
   applyEvVisual();
   applyWatermarkUi();
   applyFocusVisual(false);
+
+  if (glassSlider) {
+    glassSlider.addEventListener('input', (e) => {
+      glassLevel = Math.max(0, Math.min(100, Math.round(Number(e.target.value) || 0)));
+      applyGlassSliderUi();
+      settings.set('glassLevel', glassLevel);
+    });
+  }
 
   if (flashToggle) {
     flashToggle.addEventListener('click', async () => {

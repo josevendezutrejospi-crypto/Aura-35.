@@ -1,27 +1,33 @@
 :root {
   --bg-app: #050609;
   --bg-bar: #030406;
-  --bg-surface: rgba(30, 36, 48, 0.56);
-  --bg-surface-solid: #161a24;
-  --bg-surface-hover: rgba(52, 60, 76, 0.72);
-  --border-glass: rgba(255, 255, 255, 0.28);
-  --border-glass-strong: rgba(255, 255, 255, 0.48);
-  --text-primary: #f9faff;
-  --text-muted: #b8c2d4;
+  --bg-surface: rgba(28, 34, 46, 0.52);
+  --bg-surface-solid: #151923;
+  --bg-surface-hover: rgba(54, 64, 84, 0.72);
+  --border-glass: rgba(255, 255, 255, 0.34);
+  --border-glass-strong: rgba(255, 255, 255, 0.58);
+  --text-primary: #fafbff;
+  --text-muted: #c0cadc;
   --accent: #f5bf4f;
+  --graffiti-accent: #ff4fd8;
   --live-active: #ffd466;
   --live-rec: #ff3b30;
 
-  --glass-blur: 26px;
-  --glass-saturate: 200%;
-  --glass-opacity: 0.54;
+  /* Controlado por la barra deslizable Graffiti -> Liquid Glass Extremo */
+  --glass-mix: 0.75;
+  --glass-blur: 32px;
+  --glass-saturate: 230%;
+  --glass-opacity: 0.46;
+  --glass-spec-opacity: 0.95;
+  --graffiti-mix: 0.25;
+
   --radius-pill: 999px;
-  --radius-card: 28px;
-  --radius-sm: 15px;
+  --radius-card: 30px;
+  --radius-sm: 16px;
 }
 
 body[data-perf="low"] {
   --glass-blur: 0px;
   --glass-saturate: 100%;
-  --glass-opacity: 0.96;
+  --glass-opacity: 0.95;
 }
