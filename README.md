@@ -1,30 +1,26 @@
 # AURA 35
 
-PWA gratuita de cámara con estética de película analógica (35 mm, Super 8). Todo se procesa en el dispositivo.
+PWA gratuita de cámara y revelador con estética analógica (35 mm y Super 8). Todo el procesamiento se realiza en el dispositivo.
 
-**Estado:** v0.1.0 — Fase 0 (estabilización) + PWA base. Proyecto dirigido por el Director José; ningún cambio se fusiona en `main` sin su autorización.
+**Estado:** v0.1.0 — Fase 0 (estabilización) + PWA base desplegada en GitHub Pages.  
+**Dirección y gobierno:** Proyecto dirigido por el **Director José**. Ningún cambio pasa a `main` sin su autorización.
 
-## Estructura
-- `index.html`, `css/app.css`, `js/app.js`: aplicación
-- `sw.js`, `manifest.webmanifest`, `icons/`: PWA
-- `CHANGELOG.md`
+## Estructura actual
+- `index.html`, `css/app.css`, `js/app.js`: interfaz, estilos y lógica de cámara/captura.
+- `sw.js`, `manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`: configuración PWA e iconos.
+- `CHANGELOG.md`: historial de cambios por versión.
 
-## Publicar (GitHub Pages)
-1. Subir los archivos a la raíz del repositorio.
-2. Settings → Pages → Deploy from a branch → `main` / `(root)`.
-3. Abrir la URL `https://<usuario>.github.io/aura35/` (HTTPS; la cámara lo exige).
+## Publicación y pruebas (GitHub Pages)
+1. Mantener la rama `main` configurada en **Settings → Pages** (`Deploy from a branch` → `main` / `/ (root)`).
+2. Abrir la URL pública `https://<usuario>.github.io/<repo>/` bajo **HTTPS** (obligatorio para acceder a la cámara).
+3. Verificar en móvil y escritorio:
+   - Permisos de cámara, cambio de cámara (`↺`) y carga de imagen (`+`).
+   - Alternancia de `LIVE 3s` y `'98 DATE`, selección de carretes y vista previa tras capturar.
+   - Evitar doble disparo accidental durante una grabación y comprobar aviso si se niega la cámara.
+   - Probar instalación en pantalla de inicio y comportamiento sin conexión.
 
-## Pruebas antes de dar por buena una versión
-- iPhone (Safari): la cámara abre, Live graba, la vista previa se reproduce, "Guardar" abre la hoja de compartir y llega a Fotos.
-- Android (Chrome): ídem; el archivo será mp4 o webm según la versión.
-- Doble toque al obturador durante la grabación: se ignora.
-- Permiso de cámara denegado: aparece un aviso.
-- Instalar en pantalla de inicio y abrir sin conexión.
-
-## Limitaciones conocidas (por fase)
-- El botón `'98 DATE` aún no dibuja el fechador (Fase 3).
-- Carretes, marcos, FIT/FILL, zonas seguras y Liquid Glass: Fases 2 a 4.
-- El clip de 3 s es mp4/webm, no un Live Photo nativo de iOS.
-- Iconos provisionales; sustituir por los definitivos.
-- Si se cambia un archivo, subir `CACHE_VERSION` en `sw.js` o los usuarios verán la versión vieja.
+## Alcance y limitaciones actuales
+- **Formato Live:** En navegador/PWA el clip de 3 s se exporta como video (`mp4`/`webm`), no como Live Photo nativo de iOS.
+- **Fases siguientes:** La tabla definitiva de carretes, marcos, `FIT`/`FILL`, zonas seguras, fechador compuesto y acabados visuales avanzados se incorporan en las fases siguientes con valores marcados como propuesta hasta su aprobación.
+- **Caché:** Al actualizar archivos, incrementar `CACHE_VERSION` en `sw.js` para refrescar la versión en los dispositivos.
 - 
