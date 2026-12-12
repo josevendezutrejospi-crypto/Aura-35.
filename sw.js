@@ -1,10 +1,16 @@
 // Subir CACHE_VERSION en cada release para invalidar la caché anterior
-const CACHE_VERSION = 'aura35-v0.1.0';
+const CACHE_VERSION = 'aura35-v0.2.0';
 const ASSETS = [
   './',
   './index.html',
   './css/app.css',
-  './js/app.js',
+  './js/main.js',
+  './js/engine.js',
+  './js/camera.js',
+  './js/capture.js',
+  './js/perf.js',
+  './js/settings.js',
+  './js/ui.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

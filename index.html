@@ -55,13 +55,6 @@
     </div>
   </div>
 
-  <script src="./js/app.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(e => console.warn('SW no registrado', e));
-      });
-    }
-  </script>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
