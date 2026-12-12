@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AURA 35 — Cámara Cinematográfica</title>
+  <meta name="theme-color" content="#101112" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="AURA 35" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">AURA <span>35</span></div>
+    <div style="display:flex; gap:8px;">
+      <button id="liveToggle" class="badge active">LIVE 3s: ON</button>
+      <button id="dateToggle" class="badge active">'98 DATE</button>
+    </div>
+  </header>
+
+  <div class="viewport">
+    <div id="liveBadge" class="live-indicator">● GRABANDO LIVE...</div>
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="glCanvas"></canvas>
+  </div>
+
+  <div class="controls">
+    <div class="presets" id="presetBar">
+      <button class="preset-btn active" data-preset="0">PORTRA 400</button>
+      <button class="preset-btn" data-preset="1">CINE 800T</button>
+      <button class="preset-btn" data-preset="2">SUPER 8</button>
+      <button class="preset-btn" data-preset="3">NOIR 400</button>
+    </div>
+    <div class="shutter-row">
+      <button class="icon-btn" id="flipBtn" title="Cambiar cámara" aria-label="Cambiar cámara">↺</button>
+      <button class="shutter live-mode" id="shutterBtn" aria-label="Capturar">
+        <div class="shutter-inner"></div>
+      </button>
+      <label class="icon-btn" style="display:flex;align-items:center;justify-content:center;" title="Subir foto">
+        +
+        <input type="file" id="uploadInput" accept="image/*" style="display:none;" />
+      </label>
+    </div>
+  </div>
+
+  <div id="previewModal">
+    <div id="mediaContainer"></div>
+    <div class="modal-actions">
+      <a id="downloadLink" class="btn-primary" download="aura35-capture">Guardar en Galería</a>
+      <button id="closeModal" class="btn-secondary">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(e => console.warn('SW no registrado', e));
+      });
+    }
+  </script>
+</body>
+</html>
