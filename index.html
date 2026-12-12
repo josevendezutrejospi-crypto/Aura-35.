@@ -1,183 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AURA 35</title>
-  <meta name="theme-color" content="#040507" />
-  <link rel="manifest" href="./manifest.webmanifest?v=100" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <meta name="apple-mobile-web-app-title" content="AURA 35" />
-  <link rel="stylesheet" href="./tokens.css?v=100" />
-  <link rel="stylesheet" href="./glass.css?v=100" />
-  <link rel="stylesheet" href="./app.css?v=100" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<title>AURA 35 — Liquid Glass UI Concept</title>
+<style>
+:root{
+  color-scheme:dark; --white:rgba(255,255,255,.94);
+  --glass:rgba(255,255,255,.105); --glass-strong:rgba(255,255,255,.17);
+  --line:rgba(255,255,255,.25); --muted:rgba(255,255,255,.68);
+  --shadow:0 18px 55px rgba(0,0,0,.34),inset 0 1px 1px rgba(255,255,255,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:#101217;color:var(--white)}
+body{min-height:100svh;display:grid;place-items:center;padding:18px;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.camera{
+ width:min(100%,430px);height:min(900px,94svh);min-height:min(690px,94svh);position:relative;overflow:hidden;
+ border-radius:42px;background:#263244;isolation:isolate;box-shadow:0 35px 100px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 7px rgba(255,255,255,.035)
+}
+.preview{
+ position:absolute;inset:0;z-index:-2;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 43%,rgba(255,232,191,.98) 0 1.2%,transparent 2.4%),
+ linear-gradient(180deg,rgba(24,36,61,.02) 0%,rgba(18,28,46,.08) 40%,rgba(8,14,25,.72) 100%),
+ linear-gradient(180deg,#7288a8 0%,#e8b88f 38%,#53677d 51%,#14283a 100%);
+ transition:filter .25s ease;
+}
+.preview:before{content:"";position:absolute;left:-12%;right:-12%;top:48%;height:55%;background:
+ repeating-linear-gradient(176deg,transparent 0 12px,rgba(255,255,255,.075) 13px,transparent 15px),
+ linear-gradient(180deg,rgba(250,194,135,.5),rgba(6,20,37,.88));filter:blur(1px);transform:perspective(280px) rotateX(7deg)}
+.preview:after{content:"";position:absolute;left:50%;top:43%;width:48%;height:38%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,224,177,.46),rgba(255,194,132,.12) 35%,transparent 70%);filter:blur(18px)}
+.gridlines{position:absolute;inset:0;pointer-events:none;opacity:.5;background:linear-gradient(90deg,transparent 33.15%,rgba(255,255,255,.46) 33.33%,transparent 33.5%,transparent 66.48%,rgba(255,255,255,.46) 66.66%,transparent 66.84%),linear-gradient(0deg,transparent 33.15%,rgba(255,255,255,.46) 33.33%,transparent 33.5%,transparent 66.48%,rgba(255,255,255,.46) 66.66%,transparent 66.84%)}
+.glass{
+ background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.055) 42%,rgba(255,255,255,.10));
+ border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(24px) saturate(175%);-webkit-backdrop-filter:blur(24px) saturate(175%);
+}
+.topbar{position:absolute;top:max(20px,env(safe-area-inset-top));left:18px;right:18px;display:flex;align-items:center;justify-content:space-between}
+.pill{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;font-size:13px;letter-spacing:.02em}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#ff5a55;box-shadow:0 0 12px #ff5a55}
+.top-actions{display:flex;gap:9px}
+.icon-btn{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:var(--shadow);font-size:18px}
+.icon-btn.active{background:rgba(255,255,255,.27);box-shadow:0 0 22px rgba(255,255,255,.18),var(--shadow)}
+.right-tools{position:absolute;right:17px;top:36%;display:flex;flex-direction:column;gap:12px}
+.shutter-wrap{position:absolute;right:16px;top:51%;transform:translateY(-50%);display:grid;place-items:center;width:82px;height:82px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.52);backdrop-filter:blur(18px);box-shadow:0 12px 35px rgba(0,0,0,.3),inset 0 1px 3px rgba(255,255,255,.65)}
+.shutter{width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,#fff,#e7e8eb);box-shadow:inset 0 1px 2px white,0 2px 12px rgba(0,0,0,.2);transition:transform .12s}
+.shutter:active{transform:scale(.9)}
+.shutter.video{background:linear-gradient(145deg,#ff7772,#e83f48)}
+.thumb{position:absolute;right:24px;bottom:133px;width:48px;height:48px;border-radius:14px;border:1.5px solid rgba(255,255,255,.8);background:linear-gradient(145deg,#f7c39a,#637e9b 55%,#14283c);box-shadow:0 5px 18px #0007}
+.bottom{position:absolute;left:14px;right:14px;bottom:max(19px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:13px;align-items:center}
+.modebar{width:min(100%,385px);height:76px;border-radius:27px;padding:6px;display:flex;align-items:center;justify-content:space-around;gap:2px;overflow-x:auto;scrollbar-width:none}
+.modebar::-webkit-scrollbar{display:none}
+.mode{flex:1 0 67px;min-width:0;height:62px;border-radius:21px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:rgba(255,255,255,.77);font-size:11px;transition:all .22s ease}
+.mode .symbol{font-size:19px;line-height:20px}
+.mode.selected{background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.4);color:#fff;box-shadow:0 0 25px rgba(255,255,255,.17),inset 0 1px rgba(255,255,255,.4)}
+.quickrow{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.quick{min-width:44px;height:40px;padding:0 12px;border-radius:17px;font-size:11px;color:rgba(255,255,255,.86);display:flex;align-items:center;justify-content:center;gap:6px}
+.quick.on{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.5)}
+.exposure{position:absolute;left:18px;top:45%;width:42px;height:120px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:space-around;font-size:11px;color:#fff}
+.exposure input{writing-mode:vertical-lr;direction:rtl;width:75px;height:18px;transform:rotate(180deg);accent-color:white}
+.hint{position:absolute;left:20px;bottom:145px;font-size:11px;color:rgba(255,255,255,.78);text-shadow:0 1px 8px #0008}
+.panel{position:absolute;inset:auto 14px 110px;padding:16px;border-radius:25px;display:none;z-index:5}
+.panel.open{display:block;animation:rise .2s ease}
+.panel h3{font-size:14px;margin:0 0 12px;font-weight:600}
+.panel p{font-size:12px;color:var(--muted);margin:8px 0}
+.panel input[type=range]{width:100%;accent-color:white}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:740px){.camera{min-height:min(620px,94svh)}.bottom{gap:8px}.modebar{height:68px}.mode{height:56px}.quick{height:34px}.thumb{bottom:120px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.icon-btn,.shutter-wrap,.modebar{background:rgba(35,39,48,.94)}}
+</style>
 </head>
 <body>
-  <div id="screenFlash" class="screen-flash" aria-hidden="true"></div>
-
-  <div class="app-shell">
-    <header class="top-bar">
-      <div class="top-left-group">
-        <div class="brand">AURA <span>35</span></div>
-        <span class="ver-pill">v1.0</span>
-      </div>
-      <div class="top-actions">
-        <button id="flashToggle" class="pill-btn glass-surface" type="button" title="Flash trasero / interactivo">⚡ OFF</button>
-        <button id="liveToggle" class="pill-btn glass-surface" type="button">
-          <span class="live-dot"></span>
-          <span id="liveLabel">LIVE</span>
-        </button>
-        <button id="drawerToggle" class="pill-btn glass-surface" type="button" aria-expanded="false" aria-controls="quickDrawer">
-          Ajustes ▾
-        </button>
-      </div>
-    </header>
-
-    <section id="quickDrawer" class="quick-drawer glass-surface" aria-label="Ajustes rápidos">
-      <div class="drawer-row">
-        <span>Exposición (EV)</span>
-        <div class="ev-controls">
-          <button id="evMinus" class="pill-btn glass-surface ev-step-btn" type="button">-1.0</button>
-          <input id="evSlider" class="ev-slider" type="range" min="-2" max="2" step="0.1" value="0" aria-label="Compensación de exposición" />
-          <button id="evPlus" class="pill-btn glass-surface ev-step-btn" type="button">+1.0</button>
-          <span id="evValue" class="ev-val">0.0 EV</span>
-          <button id="evReset" class="pill-btn glass-surface ev-step-btn" type="button">0</button>
-        </div>
-      </div>
-
-      <div class="drawer-row">
-        <span>Temporizador</span>
-        <button id="timerToggle" class="pill-btn glass-surface" type="button">OFF</button>
-      </div>
-
-      <div class="drawer-row">
-        <span>Espejo (derecha/izquierda)</span>
-        <button id="mirrorToggle" class="pill-btn glass-surface" type="button">OFF</button>
-      </div>
-
-      <div class="drawer-row">
-        <span>Cuadrícula (Grid)</span>
-        <button id="gridToggle" class="pill-btn glass-surface" type="button">OFF</button>
-      </div>
-
-      <div class="drawer-row">
-        <span>Fechador '98</span>
-        <button id="dateToggle" class="pill-btn glass-surface" type="button">OFF</button>
-      </div>
-
-      <div class="wm-box">
-        <div class="wm-head">
-          <span>Marca de agua</span>
-          <button id="wmToggle" class="pill-btn glass-surface" type="button">OFF</button>
-        </div>
-        <div class="wm-input-row">
-          <input id="wmInput" class="wm-input" type="text" maxlength="24" placeholder="Texto (máx. 24 caracteres)" aria-label="Texto de marca de agua" />
-          <span id="wmCount" class="wm-count">0/24</span>
-        </div>
-      </div>
-
-      <div class="drawer-note">
-        Toca el visor para enfocar/exponer. Modos activos: Foto, Retrato, Video y LIVE.
-      </div>
-    </section>
-
-    <main class="viewport-wrap">
-      <div id="viewport" class="viewport">
-        <div id="gridOverlay" class="grid-overlay" aria-hidden="true"></div>
-        <div id="portraitVignette" class="portrait-vignette" aria-hidden="true"></div>
-        <div id="focusReticle" class="focus-reticle" aria-hidden="true">
-          <span class="focus-sun">☀</span>
-        </div>
-        <div id="timerCountdown" class="timer-countdown" aria-live="assertive"></div>
-        <video id="video" autoplay playsinline muted></video>
-        <canvas id="glCanvas"></canvas>
-        <div class="hud-badges">
-          <div class="hud-group-left">
-            <span id="evHud" class="hud-tag hidden">0.0 EV</span>
-            <span id="wmHud" class="hud-tag hidden"></span>
-          </div>
-          <div class="hud-group-right">
-            <span id="dateHud" class="hud-tag date-tag hidden">'98</span>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <div id="liveBadge" class="live-indicator">● GRABANDO...</div>
-
-    <footer class="bottom-panel">
-      <div class="glass-slider-bar glass-surface" aria-label="Barra deslizable de Graffiti a Liquid Glass Extremo">
-        <span class="glass-end-label graffiti">GRAFFITI</span>
-        <input id="glassSlider" class="glass-range" type="range" min="0" max="100" step="1" value="75" aria-label="Nivel de Liquid Glass" />
-        <span class="glass-end-label liquid">LIQUID GLASS</span>
-        <span id="glassPct" class="glass-pct">75%</span>
-      </div>
-
-      <div class="mode-switch glass-surface" role="tablist" aria-label="Modo de captura">
-        <button class="mode-btn active" data-mode="photo" type="button">FOTO</button>
-        <button class="mode-btn" data-mode="portrait" type="button">RETRATO</button>
-        <button class="mode-btn" data-mode="video" type="button">VIDEO</button>
-      </div>
-
-      <div class="shutter-row">
-        <button class="icon-btn glass-surface" id="flipBtn" title="Cambiar cámara" aria-label="Cambiar cámara" type="button">↺</button>
-        <button class="shutter live-mode" id="shutterBtn" aria-label="Capturar" type="button">
-          <div class="shutter-inner"></div>
-        </button>
-        <label class="icon-btn glass-surface" style="display:flex;align-items:center;justify-content:center;" title="Subir foto">
-          +
-          <input type="file" id="uploadInput" accept="image/*" style="display:none;" />
-        </label>
-      </div>
-    </footer>
+<main class="camera" aria-label="Prototipo de cámara AURA 35">
+ <div class="preview" id="preview"></div><div class="gridlines" id="gridlines" hidden></div>
+ <header class="topbar">
+  <div class="pill glass" id="livePill"><span class="live-dot"></span><span id="status">AURA LIVE</span></div>
+  <div class="top-actions">
+   <button class="icon-btn" data-toggle="grid" aria-label="Cuadrícula" title="Cuadrícula">▦</button>
+   <button class="icon-btn" data-panel="settings" aria-label="Ajustes" title="Ajustes">⚙</button>
   </div>
-
-  <div id="previewModal">
-    <div id="mediaContainer"></div>
-    <div class="modal-toolbar">
-      <button id="shareBtn" class="btn-secondary" type="button">Compartir</button>
-      <button id="igStoryBtn" class="btn-secondary" type="button">Historia IG</button>
-    </div>
-    <div class="modal-actions">
-      <a id="downloadLink" class="btn-primary" download="aura35-capture">Guardar en Galería</a>
-      <button id="closeModal" class="btn-secondary" type="button">Cerrar</button>
-    </div>
+ </header>
+ <div class="right-tools">
+  <button class="icon-btn" data-toggle="flash" title="Flash" aria-label="Flash">ϟ</button>
+  <button class="icon-btn" data-toggle="timer" title="Temporizador" aria-label="Temporizador">◷</button>
+  <button class="icon-btn" data-toggle="mirror" title="Espejo" aria-label="Espejo">↔</button>
+ </div>
+ <div class="exposure glass"><span>EV</span><input aria-label="Exposición" type="range" min="-2" max="2" step=".1" value="0" id="ev"><span id="evValue">0.0</span></div>
+ <div class="shutter-wrap"><button class="shutter" id="shutter" aria-label="Capturar"></button></div>
+ <button class="thumb" aria-label="Última captura" title="Última captura"></button>
+ <div class="hint" id="hint">Desliza para cambiar de modo</div>
+ <section class="panel glass" id="settings">
+  <h3>Controles de cámara</h3>
+  <div class="quickrow">
+   <button class="quick glass" data-toggle="date">▣ Fechador</button>
+   <button class="quick glass" data-toggle="watermark">◇ Marca de agua</button>
+   <button class="quick glass" data-toggle="mirror">↔ Espejo</button>
   </div>
-
-  <script>
-  (function () {
-    function show(t) {
-      var d = document.getElementById('dbg');
-      if (!d) {
-        d = document.createElement('div'); d.id = 'dbg';
-        d.style.cssText = 'position:fixed;left:8px;right:8px;top:90px;z-index:999;background:#400;color:#fff;font:12px/1.4 monospace;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-all;';
-        document.body.appendChild(d);
-      }
-      d.textContent += t + '\n';
-    }
-    window.addEventListener('error', function (e) {
-      if (e.target && e.target.src) show('No cargó: ' + e.target.src);
-      else show('Error: ' + e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
-    }, true);
-    window.addEventListener('unhandledrejection', function (e) {
-      show('Fallo: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
-    });
-    setTimeout(function () {
-      if (window.__auraBoot) return;
-      show('AURA 35 no arrancó. Revisando archivos...');
-      ['main.js','engine.js','camera.js','capture.js','perf.js','settings.js','ui.js'].forEach(function (f) {
-        fetch('./' + f, { cache: 'no-store' }).then(function (r) {
-          show(f + ' -> ' + r.status + (r.ok ? ' OK' : ' NO ENCONTRADO'));
-        }).catch(function () { show(f + ' -> error de red'); });
-      });
-      if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
-      if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
-    }, 3500);
-  })();
-  </script>
-  <script type="module" src="./main.js?v=100"></script>
+  <p>Exposición</p><input type="range" min="-2" max="2" step=".1" value="0" id="evPanel">
+  <p>Prototipo visual: los controles muestran estados de interfaz; todavía no acceden a la cámara real.</p>
+ </section>
+ <footer class="bottom">
+  <nav class="modebar glass" id="modebar" aria-label="Modos de cámara">
+   <button class="mode selected" data-mode="Foto"><span class="symbol">◎</span>Foto</button>
+   <button class="mode" data-mode="Video"><span class="symbol">▣</span>Video</button>
+   <button class="mode" data-mode="Retrato"><span class="symbol">♙</span>Retrato</button>
+   <button class="mode" data-mode="Live"><span class="symbol">◉</span>Live</button>
+  </nav>
+  <div class="quickrow">
+   <button class="quick glass" data-toggle="flash">ϟ Flash</button>
+   <button class="quick glass" data-toggle="timer">◷ Temporizador</button>
+   <button class="quick glass" data-toggle="grid">▦ Cuadrícula</button>
+   <button class="quick glass" data-toggle="date">▣ Fecha</button>
+   <button class="quick glass" data-toggle="watermark">◇ Marca</button>
+  </div>
+ </footer>
+</main>
+<script>
+const modes=[...document.querySelectorAll('.mode')], shutter=document.getElementById('shutter');
+const statusLabel=document.getElementById('status'), hint=document.getElementById('hint');
+function setMode(name){
+ modes.forEach(b=>{const active=b.dataset.mode===name;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))});
+ shutter.classList.toggle('video',name==='Video');
+ statusLabel.textContent=name==='Live'?'AURA LIVE':name.toUpperCase();
+ hint.textContent=name==='Video'?'Listo para grabar':name==='Retrato'?'Modo retrato seleccionado':'Desliza para cambiar de modo';
+}
+modes.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{
+ const key=b.dataset.toggle;
+ const nextState=!b.classList.contains('active');
+ document.querySelectorAll(`[data-toggle="${key}"]`).forEach(el=>{
+  el.classList.toggle('active',nextState);
+  el.classList.toggle('on',nextState);
+ });
+ if(key==='grid')document.getElementById('gridlines').hidden=!nextState;
+ if(key==='mirror')document.getElementById('preview').style.transform=nextState?'scaleX(-1)':'';
+}));
+document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.panel).classList.toggle('open')));
+const ev=document.getElementById('ev'), evPanel=document.getElementById('evPanel'), evValue=document.getElementById('evValue'), previewEl=document.getElementById('preview');
+function updateEv(v){const num=Number(v);ev.value=num;evPanel.value=num;evValue.textContent=(num>0?'+':'')+num.toFixed(1);previewEl.style.filter=`brightness(${Math.max(0.2,1+num*0.25)})`}
+ev.addEventListener('input',e=>updateEv(e.target.value));evPanel.addEventListener('input',e=>updateEv(e.target.value));
+document.getElementById('shutter').addEventListener('click',()=>{hint.textContent='Interfaz de captura de demostración';shutter.animate([{transform:'scale(1)'},{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:220})});
+let startX=0;const bar=document.getElementById('modebar');
+bar.addEventListener('touchstart',e=>startX=e.changedTouches[0].clientX,{passive:true});
+bar.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>35){const i=modes.findIndex(b=>b.classList.contains('selected'));const next=Math.max(0,Math.min(modes.length-1,i+(dx<0?1:-1)));setMode(modes[next].dataset.mode);modes[next].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}},{passive:true});
+</script>
 </body>
 </html>
+
