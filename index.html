@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>AURA 35 — Cámara Cinematográfica</title>
-  <meta name="theme-color" content="#050608" />
+  <meta name="theme-color" content="#040507" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,10 +16,18 @@
   <link rel="stylesheet" href="./app.css" />
 </head>
 <body>
+  <div id="screenFlash" class="screen-flash" aria-hidden="true"></div>
+
   <div class="app-shell">
     <header class="top-bar">
-      <div class="brand">AURA <span>35</span></div>
+      <div class="top-left-group">
+        <button id="fxDrawerToggle" class="pill-btn glass-surface" type="button" aria-expanded="false" aria-controls="fxDrawer">
+          ✦ FX / 2000s
+        </button>
+        <div class="brand">AURA <span>35</span></div>
+      </div>
       <div class="top-actions">
+        <button id="flashToggle" class="pill-btn glass-surface" type="button" title="Flash">⚡ OFF</button>
         <button id="liveToggle" class="pill-btn glass-surface" type="button">
           <span class="live-dot"></span>
           <span id="liveLabel">LIVE</span>
@@ -29,6 +37,28 @@
         </button>
       </div>
     </header>
+
+    <section id="fxDrawer" class="fx-drawer glass-surface" aria-label="Filtros 2000s, Retro y Tendencias">
+      <div class="fx-header">
+        <span class="fx-title">Estudio FX · 2000s · Retro · Tendencias</span>
+        <button id="fxResetBtn" class="pill-btn glass-surface" type="button">Normal</button>
+      </div>
+      <div id="fxCats" class="fx-cats" role="tablist" aria-label="Categorías de efectos">
+        <button class="fx-cat-btn active" data-cat="all" type="button">Todos (18)</button>
+        <button class="fx-cat-btn" data-cat="y2k" type="button">2000s / Digicam</button>
+        <button class="fx-cat-btn" data-cat="retro" type="button">Retro / 90s</button>
+        <button class="fx-cat-btn" data-cat="trend" type="button">Tendencias</button>
+        <button class="fx-cat-btn" data-cat="color" type="button">Color</button>
+      </div>
+      <div id="fxGrid" class="fx-grid"></div>
+      <div class="fx-intensity-row">
+        <span>Intensidad FX</span>
+        <div class="ev-controls">
+          <input id="fxIntensity" class="ev-slider" type="range" min="0" max="100" step="5" value="80" aria-label="Intensidad del efecto" />
+          <span id="fxIntensityVal" class="ev-val">80%</span>
+        </div>
+      </div>
+    </section>
 
     <section id="quickDrawer" class="quick-drawer glass-surface" aria-label="Ajustes rápidos">
       <div class="drawer-row">
@@ -40,6 +70,16 @@
           <span id="evValue" class="ev-val">0.0 EV</span>
           <button id="evReset" class="pill-btn glass-surface ev-step-btn" type="button">0</button>
         </div>
+      </div>
+
+      <div class="drawer-row">
+        <span>Temporizador</span>
+        <button id="timerToggle" class="pill-btn glass-surface" type="button">OFF</button>
+      </div>
+
+      <div class="drawer-row">
+        <span>Espejo selfie</span>
+        <button id="mirrorToggle" class="pill-btn glass-surface" type="button">ON</button>
       </div>
 
       <div class="drawer-row">
@@ -64,7 +104,7 @@
       </div>
 
       <div class="drawer-note">
-        Toca el visor para enfocar/exponer. Retrato, fechador '98 y marca de agua se aplican en foto y clip Live.
+        Toca el visor para enfocar/exponer. Retrato, FX, fechador '98 y marca de agua se aplican en foto, video y clip Live.
       </div>
     </section>
 
@@ -75,10 +115,12 @@
         <div id="focusReticle" class="focus-reticle" aria-hidden="true">
           <span class="focus-sun">☀</span>
         </div>
+        <div id="timerCountdown" class="timer-countdown" aria-live="assertive"></div>
         <video id="video" autoplay playsinline muted></video>
         <canvas id="glCanvas"></canvas>
         <div class="hud-badges">
           <div class="hud-group-left">
+            <span id="fxHud" class="hud-tag fx-tag hidden"></span>
             <span id="evHud" class="hud-tag hidden">0.0 EV</span>
             <span id="wmHud" class="hud-tag hidden"></span>
           </div>
@@ -89,12 +131,13 @@
       </div>
     </main>
 
-    <div id="liveBadge" class="live-indicator">● GRABANDO LIVE...</div>
+    <div id="liveBadge" class="live-indicator">● GRABANDO...</div>
 
     <footer class="bottom-panel">
       <div class="mode-switch glass-surface" role="tablist" aria-label="Modo de captura">
         <button class="mode-btn active" data-mode="photo" type="button">FOTO</button>
         <button class="mode-btn" data-mode="portrait" type="button">RETRATO</button>
+        <button class="mode-btn" data-mode="video" type="button">VIDEO</button>
       </div>
 
       <div class="presets" id="presetBar">
@@ -119,6 +162,11 @@
 
   <div id="previewModal">
     <div id="mediaContainer"></div>
+    <div class="modal-toolbar">
+      <button id="aiEnhanceBtn" class="btn-accent-outline" type="button">✦ Mejorar IA</button>
+      <button id="shareBtn" class="btn-secondary" type="button">Compartir</button>
+      <button id="igStoryBtn" class="btn-secondary" type="button">Historia IG</button>
+    </div>
     <div class="modal-actions">
       <a id="downloadLink" class="btn-primary" download="aura35-capture">Guardar en Galería</a>
       <button id="closeModal" class="btn-secondary" type="button">Cerrar</button>
