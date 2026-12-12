@@ -22,7 +22,7 @@ const fxDrawerToggle = $('fxDrawerToggle');
 const fxDrawer = $('fxDrawer');
 const fxResetBtn = $('fxResetBtn');
 const fxGrid = $('fxGrid');
-const fxIntensityEl = $('fxIntensity');
+const fxIntensityEl = $('fxLevelSlider');
 const fxIntensityVal = $('fxIntensityVal');
 const fxHud = $('fxHud');
 
@@ -383,7 +383,7 @@ if (!baseEngine) {
       });
       fxGrid.appendChild(btn);
     });
-    if (fxIntensityEl) fxIntensityEl.value = String(fxLevel);
+    try { if (fxIntensityEl && typeof fxIntensityEl === 'object') fxIntensityEl.value = String(fxLevel); } catch (_) {}
     if (fxIntensityVal) fxIntensityVal.textContent = `${fxLevel}%`;
   }
 
