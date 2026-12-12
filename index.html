@@ -4,59 +4,91 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>AURA 35 — Cámara Cinematográfica</title>
-  <meta name="theme-color" content="#101112" />
+  <meta name="theme-color" content="#070809" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="AURA 35" />
-  <link rel="stylesheet" href="./css/app.css" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./glass.css" />
+  <link rel="stylesheet" href="./app.css" />
 </head>
 <body>
-  <header>
-    <div class="brand">AURA <span>35</span></div>
-    <div style="display:flex; gap:8px;">
-      <button id="liveToggle" class="badge active">LIVE 3s: ON</button>
-      <button id="dateToggle" class="badge active">'98 DATE</button>
-    </div>
-  </header>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">AURA <span>35</span></div>
+      <div class="top-actions">
+        <button id="liveToggle" class="pill-btn glass-surface" type="button">
+          <span class="live-dot"></span>
+          <span id="liveLabel">LIVE</span>
+        </button>
+        <button id="drawerToggle" class="pill-btn glass-surface" type="button" aria-expanded="false" aria-controls="quickDrawer">
+          Ajustes ▾
+        </button>
+      </div>
+    </header>
 
-  <div class="viewport">
+    <section id="quickDrawer" class="quick-drawer glass-surface" aria-label="Ajustes rápidos">
+      <div class="drawer-row">
+        <span>Cuadrícula (Grid)</span>
+        <button id="gridToggle" class="pill-btn glass-surface" type="button">OFF</button>
+      </div>
+      <div class="drawer-row">
+        <span>Fechador '98</span>
+        <button id="dateToggle" class="pill-btn glass-surface" type="button">ON</button>
+      </div>
+      <div class="drawer-note">
+        Retrato simulado por enfoque (sin detección ML). Marca de agua disponible en Fase C.
+      </div>
+    </section>
+
+    <main class="viewport-wrap">
+      <div class="viewport">
+        <div id="gridOverlay" class="grid-overlay" aria-hidden="true"></div>
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="glCanvas"></canvas>
+      </div>
+    </main>
+
     <div id="liveBadge" class="live-indicator">● GRABANDO LIVE...</div>
-    <video id="video" autoplay playsinline muted></video>
-    <canvas id="glCanvas"></canvas>
-  </div>
 
-  <div class="controls">
-    <div class="presets" id="presetBar">
-      <button class="preset-btn active" data-preset="0">PORTRA 400</button>
-      <button class="preset-btn" data-preset="1">CINE 800T</button>
-      <button class="preset-btn" data-preset="2">SUPER 8</button>
-      <button class="preset-btn" data-preset="3">NOIR 400</button>
-    </div>
-    <div class="shutter-row">
-      <button class="icon-btn" id="flipBtn" title="Cambiar cámara" aria-label="Cambiar cámara">↺</button>
-      <button class="shutter live-mode" id="shutterBtn" aria-label="Capturar">
-        <div class="shutter-inner"></div>
-      </button>
-      <label class="icon-btn" style="display:flex;align-items:center;justify-content:center;" title="Subir foto">
-        +
-        <input type="file" id="uploadInput" accept="image/*" style="display:none;" />
-      </label>
-    </div>
+    <footer class="bottom-panel">
+      <div class="mode-switch glass-surface" role="tablist" aria-label="Modo de captura">
+        <button class="mode-btn active" data-mode="photo" type="button">FOTO</button>
+        <button class="mode-btn" data-mode="portrait" type="button">RETRATO</button>
+      </div>
+
+      <div class="presets" id="presetBar">
+        <button class="preset-btn active" data-preset="0" type="button">PORTRA 400</button>
+        <button class="preset-btn" data-preset="1" type="button">CINE 800T</button>
+        <button class="preset-btn" data-preset="2" type="button">SUPER 8</button>
+        <button class="preset-btn" data-preset="3" type="button">NOIR 400</button>
+      </div>
+
+      <div class="shutter-row">
+        <button class="icon-btn glass-surface" id="flipBtn" title="Cambiar cámara" aria-label="Cambiar cámara" type="button">↺</button>
+        <button class="shutter live-mode" id="shutterBtn" aria-label="Capturar" type="button">
+          <div class="shutter-inner"></div>
+        </button>
+        <label class="icon-btn glass-surface" style="display:flex;align-items:center;justify-content:center;" title="Subir foto">
+          +
+          <input type="file" id="uploadInput" accept="image/*" style="display:none;" />
+        </label>
+      </div>
+    </footer>
   </div>
 
   <div id="previewModal">
     <div id="mediaContainer"></div>
     <div class="modal-actions">
       <a id="downloadLink" class="btn-primary" download="aura35-capture">Guardar en Galería</a>
-      <button id="closeModal" class="btn-secondary">Cerrar</button>
+      <button id="closeModal" class="btn-secondary" type="button">Cerrar</button>
     </div>
   </div>
 
   <script>
-  /* Autodiagnóstico: si la app no arranca, muestra en pantalla qué falló */
   (function () {
     function show(t) {
       var d = document.getElementById('dbg');

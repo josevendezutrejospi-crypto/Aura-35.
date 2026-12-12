@@ -1,0 +1,27 @@
+.glass-surface {
+  background-color: var(--bg-surface-solid);
+  border: 1px solid var(--border-glass);
+  will-change: transform, opacity;
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass-surface {
+    background-color: color-mix(in srgb, var(--bg-surface-solid) calc(var(--glass-opacity) * 100%), transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-surface {
+    background-color: var(--bg-surface-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+body[data-perf="low"] .glass-surface {
+  background-color: var(--bg-surface-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

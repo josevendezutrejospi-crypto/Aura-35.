@@ -1,4 +1,3 @@
-// AURA 35 v0.2.0 — Fase A: módulos, ajustes y perfiles de rendimiento
 import * as settings from './settings.js';
 import * as perf from './perf.js';
 import { createEngine } from './engine.js';
@@ -12,6 +11,18 @@ const video = $('video');
 const canvas = $('glCanvas');
 const shutterBtn = $('shutterBtn');
 const badge = $('liveBadge');
+const gridOverlay = $('gridOverlay');
+const quickDrawer = $('quickDrawer');
+const drawerToggle = $('drawerToggle');
+const gridToggle = $('gridToggle');
+const dateToggle = $('dateToggle');
+const liveToggle = $('liveToggle');
+const liveLabel = $('liveLabel');
+
+function syncPerfBody() {
+  const p = perf.profile();
+  if (p && p.name) document.body.dataset.perf = p.name;
+}
 
 const engine = createEngine({ canvas, video, notify });
 if (!engine) {
@@ -21,8 +32,13 @@ if (!engine) {
   const saved = settings.load();
   let isLive = saved.live;
   let showDate = saved.date;
+  let showGrid = saved.grid;
+  let mode = saved.mode;
   let busy = false;
   let hideTimer = null;
+
+  syncPerfBody();
+  perf.onChange(syncPerfBody);
 
   if (badge) {
     badge.classList.remove('recording');
@@ -33,14 +49,37 @@ if (!engine) {
   perf.setInfoProvider(engine.info);
   initPreview();
 
+  function applyLiveUi() {
+    if (liveLabel) liveLabel.textContent = isLive ? 'LIVE ON' : 'LIVE OFF';
+    liveToggle.classList.toggle('live-on', isLive);
+    shutterBtn.classList.toggle('live-mode', isLive);
+  }
+
+  function applyGridUi() {
+    gridOverlay.classList.toggle('visible', showGrid);
+    gridToggle.textContent = showGrid ? 'ON' : 'OFF';
+    gridToggle.classList.toggle('active', showGrid);
+  }
+
+  function applyDateUi() {
+    dateToggle.textContent = showDate ? 'ON' : 'OFF';
+    dateToggle.classList.toggle('active', showDate);
+  }
+
+  function applyModeUi() {
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
+  }
+
   engine.setPreset(saved.preset);
   document.querySelectorAll('.preset-btn').forEach(b => {
     b.classList.toggle('active', parseInt(b.dataset.preset, 10) === saved.preset);
   });
-  $('liveToggle').textContent = isLive ? 'LIVE 3s: ON' : 'LIVE 3s: OFF';
-  $('liveToggle').classList.toggle('active', isLive);
-  shutterBtn.classList.toggle('live-mode', isLive);
-  $('dateToggle').classList.toggle('active', showDate);
+  applyLiveUi();
+  applyGridUi();
+  applyDateUi();
+  applyModeUi();
 
   document.querySelectorAll('.preset-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -52,17 +91,37 @@ if (!engine) {
     });
   });
 
-  $('liveToggle').addEventListener('click', (e) => {
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      mode = btn.dataset.mode === 'portrait' ? 'portrait' : 'photo';
+      applyModeUi();
+      settings.set('mode', mode);
+      if (mode === 'portrait') {
+        notify('Modo Retrato seleccionado (efecto simulado en Fase D).');
+      }
+    });
+  });
+
+  liveToggle.addEventListener('click', () => {
     isLive = !isLive;
-    e.target.textContent = isLive ? 'LIVE 3s: ON' : 'LIVE 3s: OFF';
-    e.target.classList.toggle('active', isLive);
-    shutterBtn.classList.toggle('live-mode', isLive);
+    applyLiveUi();
     settings.set('live', isLive);
   });
 
-  $('dateToggle').addEventListener('click', (e) => {
+  drawerToggle.addEventListener('click', () => {
+    const isOpen = quickDrawer.classList.toggle('open');
+    drawerToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  gridToggle.addEventListener('click', () => {
+    showGrid = !showGrid;
+    applyGridUi();
+    settings.set('grid', showGrid);
+  });
+
+  dateToggle.addEventListener('click', () => {
     showDate = !showDate;
-    e.target.classList.toggle('active', showDate);
+    applyDateUi();
     settings.set('date', showDate);
   });
 
@@ -88,6 +147,8 @@ if (!engine) {
     if (busy) return;
     busy = true;
     shutterBtn.disabled = true;
+    quickDrawer.classList.remove('open');
+    drawerToggle.setAttribute('aria-expanded', 'false');
     try {
       if (isLive && !engine.hasStatic()) {
         try {
@@ -95,6 +156,7 @@ if (!engine) {
             canvas,
             engine,
             onStart: () => {
+              liveToggle.classList.add('recording');
               if (badge) {
                 badge.classList.add('recording');
                 badge.style.display = 'inline-flex';
@@ -111,6 +173,7 @@ if (!engine) {
             notify('No se pudo grabar el clip.');
           }
         } finally {
+          liveToggle.classList.remove('recording');
           if (badge) {
             badge.classList.remove('recording');
             badge.style.display = 'none';
@@ -149,4 +212,3 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(e => console.warn('SW no registrado', e));
   });
 }
-
