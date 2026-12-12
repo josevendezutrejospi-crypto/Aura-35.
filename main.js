@@ -18,10 +18,13 @@ const quickDrawer = $('quickDrawer');
 const drawerToggle = $('drawerToggle');
 const gridToggle = $('gridToggle');
 const dateToggle = $('dateToggle');
+const dateHud = $('dateHud');
 const liveToggle = $('liveToggle');
 const liveLabel = $('liveLabel');
 const evSlider = $('evSlider');
 const evValue = $('evValue');
+const evMinus = $('evMinus');
+const evPlus = $('evPlus');
 const evReset = $('evReset');
 const evHud = $('evHud');
 const wmToggle = $('wmToggle');
@@ -69,7 +72,7 @@ function buildCompositeEngine(baseEngine, getState) {
     workCtx.save();
     workCtx.clearRect(0, 0, w, h);
 
-    // Exposición (EV): mapea -2..+2 a brillo seguro entre 0.55 y 1.55
+    // Exposición (EV): mapea -2..+2 a brillo seguro entre 0.5 y 1.65
     const evFactor = Math.max(0.5, Math.min(1.65, 1 + st.ev * 0.22));
     const isPortrait = st.mode === 'portrait';
 
@@ -78,7 +81,6 @@ function buildCompositeEngine(baseEngine, getState) {
     }
 
     if (isPortrait && !isLow) {
-      // Fondo suavizado para simular profundidad de campo enfocando el punto elegido
       const zoom = 1.06;
       const fx = st.focusX;
       const fy = st.focusY;
@@ -90,7 +92,6 @@ function buildCompositeEngine(baseEngine, getState) {
       workCtx.drawImage(src, -w * (zoom - 1) / 2 + ox, -h * (zoom - 1) / 2 + oy, w * zoom, h * zoom);
       workCtx.restore();
 
-      // Área enfocada circular/elíptica alrededor del punto de enfoque
       workCtx.save();
       workCtx.beginPath();
       const rx = w * 0.34;
@@ -205,6 +206,14 @@ if (!baseEngine) {
     focusY
   }));
 
+  function setEvValue(nextEv) {
+    const num = Number(nextEv);
+    const safe = Number.isFinite(num) ? Math.max(-2, Math.min(2, Math.round(num * 10) / 10)) : 0;
+    ev = safe;
+    applyEvVisual();
+    settings.set('ev', ev);
+  }
+
   function applyFocusVisual(showReticle) {
     const px = `${(focusX * 100).toFixed(1)}%`;
     const py = `${(focusY * 100).toFixed(1)}%`;
@@ -274,6 +283,10 @@ if (!baseEngine) {
   function applyDateUi() {
     dateToggle.textContent = showDate ? 'ON' : 'OFF';
     dateToggle.classList.toggle('active', showDate);
+    if (dateHud) {
+      dateHud.textContent = formatStampDate();
+      dateHud.classList.toggle('hidden', !showDate);
+    }
   }
 
   function applyModeUi() {
@@ -325,17 +338,25 @@ if (!baseEngine) {
 
   if (evSlider) {
     evSlider.addEventListener('input', (e) => {
-      ev = Number(e.target.value) || 0;
-      applyEvVisual();
-      settings.set('ev', ev);
+      setEvValue(e.target.value);
+    });
+  }
+
+  if (evMinus) {
+    evMinus.addEventListener('click', () => {
+      setEvValue(ev - 1.0);
+    });
+  }
+
+  if (evPlus) {
+    evPlus.addEventListener('click', () => {
+      setEvValue(ev + 1.0);
     });
   }
 
   if (evReset) {
     evReset.addEventListener('click', () => {
-      ev = 0;
-      applyEvVisual();
-      settings.set('ev', ev);
+      setEvValue(0);
     });
   }
 
@@ -485,6 +506,8 @@ if (!baseEngine) {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(e => console.warn('SW no registrado', e));
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(reg => reg.update().catch(() => {}))
+      .catch(e => console.warn('SW no registrado', e));
   });
 }

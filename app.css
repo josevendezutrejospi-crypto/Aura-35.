@@ -22,7 +22,7 @@ html, body {
   height: 100dvh;
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
-  background: radial-gradient(circle at 50% 0%, #14171d 0%, var(--bg-bar) 68%);
+  background: radial-gradient(circle at 50% 0%, #151820 0%, var(--bg-bar) 70%);
 }
 
 .top-bar {
@@ -54,7 +54,7 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-glass);
   color: var(--text-primary);
@@ -118,7 +118,7 @@ html, body {
   border-radius: var(--radius-card);
   overflow: hidden;
   background: #040507;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
 }
 
@@ -223,7 +223,7 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
   opacity: 1;
 }
 
-/* HUD de exposición y marca de agua en el visor */
+/* HUD de exposición, fechador y marca de agua en el visor */
 .hud-badges {
   position: absolute;
   left: 10px;
@@ -232,9 +232,17 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
   pointer-events: none;
   z-index: 7;
+}
+
+.hud-group-left,
+.hud-group-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .hud-tag {
@@ -244,8 +252,12 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
   font-weight: 700;
   letter-spacing: 0.05em;
   color: var(--text-primary);
-  background: rgba(8, 10, 14, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(8, 10, 14, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hud-tag.date-tag {
+  color: var(--accent);
 }
 
 .hud-tag.hidden {
@@ -311,21 +323,28 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
 .ev-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .ev-slider {
-  width: 112px;
+  width: 96px;
   accent-color: var(--accent);
   cursor: pointer;
 }
 
 .ev-val {
-  min-width: 44px;
+  min-width: 46px;
   text-align: right;
   font-size: 12px;
   font-weight: 700;
   color: var(--accent);
+}
+
+.ev-step-btn {
+  padding: 4px 8px;
+  font-size: 11px;
 }
 
 .wm-box {
@@ -438,7 +457,7 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
 
 .preset-btn.active {
   background: var(--text-primary);
-  color: #090a0c;
+  color: #08090b;
   border-color: var(--text-primary);
 }
 
@@ -540,7 +559,7 @@ body[data-perf="low"] .viewport.portrait-active .portrait-vignette {
 
 .btn-primary {
   background: var(--accent);
-  color: #090a0c;
+  color: #08090b;
 }
 
 .btn-secondary {

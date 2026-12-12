@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'aura35-v0.4.0';
+const CACHE_VERSION = 'aura35-v0.5.0';
 const ASSETS = [
   './',
   './index.html',

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>AURA 35 — Cámara Cinematográfica</title>
-  <meta name="theme-color" content="#050607" />
+  <meta name="theme-color" content="#050608" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -34,9 +34,11 @@
       <div class="drawer-row">
         <span>Exposición (EV)</span>
         <div class="ev-controls">
+          <button id="evMinus" class="pill-btn glass-surface ev-step-btn" type="button">-1.0</button>
           <input id="evSlider" class="ev-slider" type="range" min="-2" max="2" step="0.1" value="0" aria-label="Compensación de exposición" />
+          <button id="evPlus" class="pill-btn glass-surface ev-step-btn" type="button">+1.0</button>
           <span id="evValue" class="ev-val">0.0 EV</span>
-          <button id="evReset" class="pill-btn glass-surface" type="button">0</button>
+          <button id="evReset" class="pill-btn glass-surface ev-step-btn" type="button">0</button>
         </div>
       </div>
 
@@ -62,7 +64,7 @@
       </div>
 
       <div class="drawer-note">
-        Toca el visor para enfocar/exponer. Retrato y marca de agua se aplican en foto y clip Live.
+        Toca el visor para enfocar/exponer. Retrato, fechador '98 y marca de agua se aplican en foto y clip Live.
       </div>
     </section>
 
@@ -76,8 +78,13 @@
         <video id="video" autoplay playsinline muted></video>
         <canvas id="glCanvas"></canvas>
         <div class="hud-badges">
-          <span id="evHud" class="hud-tag hidden">0.0 EV</span>
-          <span id="wmHud" class="hud-tag hidden"></span>
+          <div class="hud-group-left">
+            <span id="evHud" class="hud-tag hidden">0.0 EV</span>
+            <span id="wmHud" class="hud-tag hidden"></span>
+          </div>
+          <div class="hud-group-right">
+            <span id="dateHud" class="hud-tag date-tag hidden">'98</span>
+          </div>
         </div>
       </div>
     </main>

@@ -1,9 +1,9 @@
 :root {
-  --bg-app: #090a0c;
-  --bg-bar: #050607;
-  --bg-surface: rgba(26, 28, 34, 0.68);
-  --bg-surface-solid: #15171c;
-  --bg-surface-hover: rgba(44, 48, 56, 0.82);
+  --bg-app: #08090b;
+  --bg-bar: #050608;
+  --bg-surface: rgba(24, 27, 33, 0.72);
+  --bg-surface-solid: #15181e;
+  --bg-surface-hover: rgba(44, 49, 58, 0.86);
   --border-glass: rgba(255, 255, 255, 0.16);
   --border-glass-strong: rgba(255, 255, 255, 0.28);
   --text-primary: #f7f8fa;
@@ -14,7 +14,7 @@
 
   --glass-blur: 18px;
   --glass-saturate: 155%;
-  --glass-opacity: 0.68;
+  --glass-opacity: 0.72;
   --radius-pill: 999px;
   --radius-card: 22px;
   --radius-sm: 12px;
