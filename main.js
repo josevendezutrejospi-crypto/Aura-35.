@@ -23,6 +23,7 @@ if (!engine) {
   let busy = false;
   let hideTimer = null;
 
+  badge.style.visibility = 'hidden';
   perf.setInfoProvider(engine.info);
   initPreview();
 
@@ -87,7 +88,7 @@ if (!engine) {
       if (isLive && !engine.hasStatic()) {
         try {
           showPreview(await capture.live({
-            canvas, engine, onStart: () => badge.classList.add('recording')
+            canvas, engine, onStart: () => { badge.classList.add('recording'); badge.style.visibility = 'visible'; }
           }));
         } catch (err) {
           if (err.fallback) {
@@ -99,6 +100,7 @@ if (!engine) {
           }
         } finally {
           badge.classList.remove('recording');
+          badge.style.visibility = 'hidden';
         }
       } else {
         showPreview(await capture.photo(engine));
