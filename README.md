@@ -1,26 +1,38 @@
-# AURA 35
+# AURA 35 — cámara Liquid Glass (prototipo funcional)
 
-PWA gratuita de cámara y revelador con estética analógica (35 mm y Super 8). Todo el procesamiento se realiza en el dispositivo.
+## Archivos
+- `index.html`: estructura de la interfaz.
+- `styles.css`: estilos Liquid Glass y diseño adaptable.
+- `app.js`: acceso a cámara, selector de modos y controles.
 
-**Estado:** v0.1.0 — Fase 0 (estabilización) + PWA base desplegada en GitHub Pages.  
-**Dirección y gobierno:** Proyecto dirigido por el **Director José**. Ningún cambio pasa a `main` sin su autorización.
+## Cómo probar
+1. Sube los tres archivos a una carpeta de tu repositorio.
+2. Si GitHub Pages publica desde la raíz, coloca los tres en la raíz. Si publica desde `/docs`, colócalos juntos dentro de `docs/`.
+3. Abre la URL HTTPS de GitHub Pages desde el teléfono.
+4. Pulsa **Activar cámara** y concede permisos.
 
-## Estructura actual
-- `index.html`, `css/app.css`, `js/app.js`: interfaz, estilos y lógica de cámara/captura.
-- `sw.js`, `manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`: configuración PWA e iconos.
-- `CHANGELOG.md`: historial de cambios por versión.
+No abras `index.html` directamente como `file://`: los navegadores normalmente bloquean el acceso a la cámara en ese contexto. Se necesita HTTPS o localhost.
 
-## Publicación y pruebas (GitHub Pages)
-1. Mantener la rama `main` configurada en **Settings → Pages** (`Deploy from a branch` → `main` / `/ (root)`).
-2. Abrir la URL pública `https://<usuario>.github.io/<repo>/` bajo **HTTPS** (obligatorio para acceder a la cámara).
-3. Verificar en móvil y escritorio:
-   - Permisos de cámara, cambio de cámara (`↺`) y carga de imagen (`+`).
-   - Alternancia de `LIVE 3s` y `'98 DATE`, selección de carretes y vista previa tras capturar.
-   - Evitar doble disparo accidental durante una grabación y comprobar aviso si se niega la cámara.
-   - Probar instalación en pantalla de inicio y comportamiento sin conexión.
+## Funciones implementadas
+- Vista previa en vivo mediante `getUserMedia`.
+- Cambio entre cámara frontal y trasera.
+- Foto: captura JPEG y descarga.
+- Video: grabación mediante `MediaRecorder` y descarga WebM.
+- Live: clip de vídeo de aproximadamente 3 segundos.
+- Selector deslizable Foto / Video / Retrato / Live.
+- Cuadrícula, espejo, fechador y marca de agua aplicados a las fotografías.
+- Temporizador de 3 segundos.
+- Flash/linterna y zoom si el navegador expone esas capacidades.
+- Exposición si el dispositivo expone `exposureCompensation`.
 
-## Alcance y limitaciones actuales
-- **Formato Live:** En navegador/PWA el clip de 3 s se exporta como video (`mp4`/`webm`), no como Live Photo nativo de iOS.
-- **Fases siguientes:** La tabla definitiva de carretes, marcos, `FIT`/`FILL`, zonas seguras, fechador compuesto y acabados visuales avanzados se incorporan en las fases siguientes con valores marcados como propuesta hasta su aprobación.
-- **Caché:** Al actualizar archivos, incrementar `CACHE_VERSION` en `sw.js` para refrescar la versión en los dispositivos.
-- 
+## Limitaciones importantes
+- `Retrato` es por ahora un modo de interfaz; no aplica desenfoque computacional ni segmentación de sujeto.
+- `Live` genera un clip de 3 segundos; no crea un archivo Live Photo nativo de iOS.
+- La grabación se descarga en WebM cuando el navegador lo admite; la compatibilidad de formatos varía.
+- El flash continuo depende de soporte `torch` del navegador/dispositivo.
+- Los controles de exposición y zoom solo funcionan si el hardware expone esas capacidades.
+- La app solicita audio para grabar vídeo con sonido. El usuario debe conceder el permiso correspondiente.
+- No se ha integrado almacenamiento de galería, filtros ni motor de procesamiento de imagen.
+
+## Seguridad y privacidad
+El vídeo se procesa en el navegador y no se envía a un servidor. La cámara y el micrófono solo se solicitan después de pulsar el botón de activación.
