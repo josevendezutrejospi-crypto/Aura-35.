@@ -22,7 +22,7 @@ const fxDrawerToggle = $('fxDrawerToggle');
 const fxDrawer = $('fxDrawer');
 const fxResetBtn = $('fxResetBtn');
 const fxGrid = $('fxGrid');
-const fxIntensity = $('fxIntensity');
+const fxIntensityEl = $('fxIntensity');
 const fxIntensityVal = $('fxIntensityVal');
 const fxHud = $('fxHud');
 
@@ -253,7 +253,7 @@ if (!baseEngine) {
   let wmEnabled = saved.wmEnabled;
   let wmText = saved.wmText;
   let fx = saved.fx;
-  let fxIntensity = saved.fxIntensity;
+  let fxLevel = saved.fxIntensity;
   let flash = saved.flash;
   let timer = saved.timer;
   let mirror = saved.mirror;
@@ -277,7 +277,7 @@ if (!baseEngine) {
     wmEnabled,
     wmText,
     fx,
-    fxIntensity,
+    fxIntensity: fxLevel,
     focusX,
     focusY
   }));
@@ -311,7 +311,7 @@ if (!baseEngine) {
     const isLow = pName === 'low';
     const fxItem = FX_MAP.get(fx) || FX_MAP.get('none');
     const factor = Math.max(0.5, Math.min(1.65, 1 + ev * 0.22));
-    const ratio = Math.max(0, Math.min(1, fxIntensity / 100));
+    const ratio = Math.max(0, Math.min(1, fxLevel / 100));
 
     if (canvas) {
       const filters = [];
@@ -383,8 +383,8 @@ if (!baseEngine) {
       });
       fxGrid.appendChild(btn);
     });
-    if (fxIntensity) fxIntensity.value = String(fxIntensity);
-    if (fxIntensityVal) fxIntensityVal.textContent = `${fxIntensity}%`;
+    if (fxIntensityEl) fxIntensityEl.value = String(fxLevel);
+    if (fxIntensityVal) fxIntensityVal.textContent = `${fxLevel}%`;
   }
 
   function applyLiveUi() {
@@ -673,11 +673,11 @@ if (!baseEngine) {
     });
   });
 
-  if (fxIntensity) {
-    fxIntensity.addEventListener('input', (e) => {
-      fxIntensity = Number(e.target.value);
-      if (fxIntensityVal) fxIntensityVal.textContent = `${fxIntensity}%`;
-      settings.set('fxIntensity', fxIntensity);
+  if (fxIntensityEl) {
+    fxIntensityEl.addEventListener('input', (e) => {
+      fxLevel = Number(e.target.value);
+      if (fxIntensityVal) fxIntensityVal.textContent = `${fxLevel}%`;
+      settings.set('fxIntensity', fxLevel);
       applyCanvasVisuals();
     });
   }
