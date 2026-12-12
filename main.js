@@ -26,6 +26,11 @@ const fxIntensityEl = $('fxLevelSlider');
 const fxIntensityVal = $('fxIntensityVal');
 const fxHud = $('fxHud');
 
+const originalPopover = $('originalPopover');
+const origPureBtn = $('origPureBtn');
+const origTorchPulseBtn = $('origTorchPulseBtn');
+const origResetAllBtn = $('origResetAllBtn');
+
 const quickDrawer = $('quickDrawer');
 const drawerToggle = $('drawerToggle');
 const flashToggle = $('flashToggle');
@@ -56,24 +61,32 @@ const downloadLink = $('downloadLink');
 const mediaContainer = $('mediaContainer');
 
 const FX_CATALOG = [
-  { id: 'none', name: 'Original', cat: 'color', filter: 'none', tint: null },
-  { id: 'y2k_digicam', name: '2000s Digicam', cat: 'y2k', filter: 'contrast(1.22) saturate(1.38) brightness(1.06)', tint: 'rgba(255, 236, 179, 0.12)' },
-  { id: 'y2k_flash', name: '2000s Flash Pop', cat: 'y2k', filter: 'contrast(1.32) saturate(1.25) brightness(1.14)', tint: 'rgba(255, 250, 235, 0.18)' },
-  { id: 'y2k_cyber', name: '2000s Cyber Gloss', cat: 'y2k', filter: 'hue-rotate(14deg) saturate(1.45) contrast(1.15)', tint: 'rgba(130, 210, 255, 0.14)' },
-  { id: 'retro_90s', name: 'Retro 90s', cat: 'retro', filter: 'sepia(0.28) contrast(1.12) saturate(1.18)', tint: 'rgba(235, 178, 110, 0.14)' },
-  { id: 'retro_vhs', name: 'VHS Tape', cat: 'retro', filter: 'contrast(1.18) saturate(1.3) hue-rotate(-8deg)', tint: 'rgba(180, 60, 140, 0.10)' },
-  { id: 'retro_polaroid', name: 'Polaroid 600', cat: 'retro', filter: 'sepia(0.22) brightness(1.06) contrast(0.96)', tint: 'rgba(255, 224, 158, 0.16)' },
-  { id: 'retro_sepia', name: 'Sepia Clásico', cat: 'retro', filter: 'sepia(0.82) contrast(1.08)', tint: 'rgba(120, 78, 32, 0.12)' },
-  { id: 'trend_halation', name: 'Halation Glow', cat: 'trend', filter: 'brightness(1.05) contrast(1.08) saturate(1.22)', tint: 'rgba(255, 95, 65, 0.16)' },
-  { id: 'trend_dream', name: 'Dreamy Mist', cat: 'trend', filter: 'brightness(1.08) contrast(0.92) saturate(1.15)', tint: 'rgba(255, 215, 240, 0.16)' },
-  { id: 'trend_neon', name: 'Neon Night', cat: 'trend', filter: 'contrast(1.26) saturate(1.65) hue-rotate(8deg)', tint: 'rgba(95, 110, 255, 0.16)' },
-  { id: 'trend_prism', name: 'Prism Vibe', cat: 'trend', filter: 'saturate(1.48) contrast(1.14) hue-rotate(-14deg)', tint: 'rgba(120, 245, 225, 0.12)' },
-  { id: 'trend_softglow', name: 'Soft Skin Glow', cat: 'trend', filter: 'brightness(1.05) contrast(0.95) saturate(1.1)', tint: 'rgba(255, 200, 175, 0.14)' },
-  { id: 'trend_golden', name: 'Golden Hour', cat: 'trend', filter: 'sepia(0.32) saturate(1.36) brightness(1.05)', tint: 'rgba(255, 175, 65, 0.18)' },
-  { id: 'color_teal_orange', name: 'Teal & Orange', cat: 'color', filter: 'contrast(1.18) saturate(1.32) hue-rotate(-6deg)', tint: 'rgba(255, 140, 50, 0.10)' },
-  { id: 'color_pastel', name: 'Pastel Soft', cat: 'color', filter: 'brightness(1.08) contrast(0.88) saturate(0.85)', tint: 'rgba(245, 225, 245, 0.15)' },
-  { id: 'color_velvia', name: 'Vivid Chrome', cat: 'color', filter: 'contrast(1.24) saturate(1.52)', tint: null },
-  { id: 'color_noir_silver', name: 'Silver Noir', cat: 'color', filter: 'grayscale(1) contrast(1.28) brightness(1.02)', tint: null }
+  { id: 'none', name: 'Original', cat: 'beauty', filter: 'none', tint: null, swatch: 'linear-gradient(135deg,#2c3240,#10131a)' },
+  { id: 'beauty_lashes', name: 'Pestañas & Mirada', cat: 'beauty', filter: 'contrast(1.16) saturate(1.14) brightness(1.05)', tint: 'rgba(255, 224, 210, 0.08)', swatch: 'linear-gradient(135deg,#ff9ebb,#4a2545)' },
+  { id: 'beauty_retouch', name: 'Retoque Suave', cat: 'beauty', filter: 'contrast(0.95) saturate(1.08) brightness(1.06)', tint: 'rgba(255, 232, 218, 0.12)', swatch: 'linear-gradient(135deg,#ffd6c2,#a87664)' },
+  { id: 'beauty_radiant', name: 'Piel Radiante', cat: 'beauty', filter: 'brightness(1.08) contrast(1.04) saturate(1.18)', tint: 'rgba(255, 214, 170, 0.12)', swatch: 'linear-gradient(135deg,#ffe599,#f59e0b)' },
+  { id: 'beauty_rosy', name: 'Rubor & Labios', cat: 'beauty', filter: 'saturate(1.26) brightness(1.04) contrast(1.05)', tint: 'rgba(255, 130, 155, 0.12)', swatch: 'linear-gradient(135deg,#fb7185,#881337)' },
+
+  { id: 'bw_elegant', name: 'B&N Elegante', cat: 'bw', filter: 'grayscale(1) contrast(1.18) brightness(1.03)', tint: null, swatch: 'linear-gradient(135deg,#f8fafc,#1e293b)' },
+  { id: 'bw_silver', name: 'Plata Editorial', cat: 'bw', filter: 'grayscale(1) contrast(1.32) brightness(1.05)', tint: null, swatch: 'linear-gradient(135deg,#ffffff,#09090b)' },
+  { id: 'bw_leica', name: 'Contraste Leica', cat: 'bw', filter: 'grayscale(1) contrast(1.42) brightness(0.98)', tint: 'rgba(0,0,0,0.08)', swatch: 'linear-gradient(135deg,#e2e8f0,#020617)' },
+  { id: 'bw_mist', name: 'Niebla Monocroma', cat: 'bw', filter: 'grayscale(0.95) contrast(0.92) brightness(1.08)', tint: 'rgba(255,255,255,0.08)', swatch: 'linear-gradient(135deg,#cbd5e1,#475569)' },
+
+  { id: 'y2k_digicam', name: '2000s Digicam', cat: 'y2k', filter: 'contrast(1.22) saturate(1.38) brightness(1.06)', tint: 'rgba(255, 236, 179, 0.12)', swatch: 'linear-gradient(135deg,#fde047,#38bdf8)' },
+  { id: 'y2k_flash', name: '2000s Flash Pop', cat: 'y2k', filter: 'contrast(1.32) saturate(1.25) brightness(1.14)', tint: 'rgba(255, 250, 235, 0.18)', swatch: 'linear-gradient(135deg,#fef9c3,#f472b6)' },
+  { id: 'y2k_cyber', name: '2000s Cyber Gloss', cat: 'y2k', filter: 'hue-rotate(14deg) saturate(1.45) contrast(1.15)', tint: 'rgba(130, 210, 255, 0.14)', swatch: 'linear-gradient(135deg,#22d3ee,#818cf8)' },
+
+  { id: 'retro_90s', name: 'Retro 90s', cat: 'retro', filter: 'sepia(0.28) contrast(1.12) saturate(1.18)', tint: 'rgba(235, 178, 110, 0.14)', swatch: 'linear-gradient(135deg,#fdba74,#9a3412)' },
+  { id: 'retro_vhs', name: 'VHS Tape', cat: 'retro', filter: 'contrast(1.18) saturate(1.3) hue-rotate(-8deg)', tint: 'rgba(180, 60, 140, 0.10)', swatch: 'linear-gradient(135deg,#e879f9,#3b82f6)' },
+  { id: 'retro_polaroid', name: 'Polaroid 600', cat: 'retro', filter: 'sepia(0.22) brightness(1.06) contrast(0.96)', tint: 'rgba(255, 224, 158, 0.16)', swatch: 'linear-gradient(135deg,#fef08a,#ea580c)' },
+  { id: 'retro_sepia', name: 'Sepia Clásico', cat: 'retro', filter: 'sepia(0.82) contrast(1.08)', tint: 'rgba(120, 78, 32, 0.12)', swatch: 'linear-gradient(135deg,#d6a87c,#451a03)' },
+
+  { id: 'trend_halation', name: 'Halation Glow', cat: 'trend', filter: 'brightness(1.05) contrast(1.08) saturate(1.22)', tint: 'rgba(255, 95, 65, 0.16)', swatch: 'linear-gradient(135deg,#fb7185,#f97316)' },
+  { id: 'trend_dream', name: 'Dreamy Mist', cat: 'trend', filter: 'brightness(1.08) contrast(0.92) saturate(1.15)', tint: 'rgba(255, 215, 240, 0.16)', swatch: 'linear-gradient(135deg,#f5d0fe,#93c5fd)' },
+  { id: 'trend_neon', name: 'Neon Night', cat: 'trend', filter: 'contrast(1.26) saturate(1.65) hue-rotate(8deg)', tint: 'rgba(95, 110, 255, 0.16)', swatch: 'linear-gradient(135deg,#a855f7,#06b6d4)' },
+  { id: 'trend_prism', name: 'Prism Vibe', cat: 'trend', filter: 'saturate(1.48) contrast(1.14) hue-rotate(-14deg)', tint: 'rgba(120, 245, 225, 0.12)', swatch: 'linear-gradient(135deg,#34d399,#60a5fa)' },
+  { id: 'trend_softglow', name: 'Soft Skin Glow', cat: 'trend', filter: 'brightness(1.05) contrast(0.95) saturate(1.1)', tint: 'rgba(255, 200, 175, 0.14)', swatch: 'linear-gradient(135deg,#fed7aa,#f43f5e)' },
+  { id: 'trend_golden', name: 'Golden Hour', cat: 'trend', filter: 'sepia(0.32) saturate(1.36) brightness(1.05)', tint: 'rgba(255, 175, 65, 0.18)', swatch: 'linear-gradient(135deg,#fbbf24,#d97706)' }
 ];
 
 const FX_MAP = new Map(FX_CATALOG.map(item => [item.id, item]));
@@ -111,6 +124,26 @@ function buildCompositeEngine(baseEngine, getState) {
     }
 
     const st = getState();
+    const isOriginalRaw = st.preset === -1 && st.fx === 'none' && Math.abs(st.ev) < 0.05 && !st.date && !st.wmEnabled && st.mode === 'photo';
+    if (isOriginalRaw) {
+      workCtx.save();
+      workCtx.clearRect(0, 0, w, h);
+      if (st.mirror) {
+        workCtx.translate(w, 0);
+        workCtx.scale(-1, 1);
+      }
+      workCtx.drawImage(src, 0, 0, w, h);
+      workCtx.restore();
+      if (targetCanvas) {
+        targetCanvas.width = w;
+        targetCanvas.height = h;
+        const tCtx = targetCanvas.getContext('2d');
+        tCtx.clearRect(0, 0, w, h);
+        tCtx.drawImage(workCanvas, 0, 0, w, h);
+      }
+      return workCanvas;
+    }
+
     const pName = (perf.profile() && perf.profile().name) || 'high';
     const isLow = pName === 'low';
     const fxItem = FX_MAP.get(st.fx) || FX_MAP.get('none');
@@ -118,6 +151,10 @@ function buildCompositeEngine(baseEngine, getState) {
 
     workCtx.save();
     workCtx.clearRect(0, 0, w, h);
+    if (st.mirror) {
+      workCtx.translate(w, 0);
+      workCtx.scale(-1, 1);
+    }
 
     const evFactor = Math.max(0.5, Math.min(1.65, 1 + st.ev * 0.22));
     const isPortrait = st.mode === 'portrait';
@@ -177,6 +214,18 @@ function buildCompositeEngine(baseEngine, getState) {
       workCtx.save();
       workCtx.globalAlpha = Math.min(0.45, intensityRatio * 0.45);
       workCtx.fillStyle = fxItem.tint;
+      workCtx.fillRect(0, 0, w, h);
+      workCtx.restore();
+    }
+
+    // Realce sutil de mirada/pestañas en filtros de belleza
+    if ((st.fx === 'beauty_lashes' || st.fx === 'beauty_radiant') && intensityRatio > 0 && !isLow) {
+      workCtx.save();
+      workCtx.globalAlpha = Math.min(0.25, intensityRatio * 0.25);
+      const grad = workCtx.createRadialGradient(w * 0.5, h * 0.42, w * 0.06, w * 0.5, h * 0.42, w * 0.45);
+      grad.addColorStop(0, 'rgba(255, 248, 242, 0.28)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0.18)');
+      workCtx.fillStyle = grad;
       workCtx.fillRect(0, 0, w, h);
       workCtx.restore();
     }
@@ -245,6 +294,7 @@ if (!baseEngine) {
   const camera = createCamera(video, notify);
   const saved = settings.load();
 
+  let preset = saved.preset;
   let isLive = saved.live;
   let showDate = saved.date;
   let showGrid = saved.grid;
@@ -258,6 +308,7 @@ if (!baseEngine) {
   let timer = saved.timer;
   let mirror = saved.mirror;
   let activeCat = 'all';
+  let torchOn = false;
 
   let focusX = 0.5;
   let focusY = 0.5;
@@ -269,6 +320,7 @@ if (!baseEngine) {
   let reticleTimer = null;
 
   const engine = buildCompositeEngine(baseEngine, () => ({
+    preset,
     live: isLive,
     date: showDate,
     grid: showGrid,
@@ -278,9 +330,25 @@ if (!baseEngine) {
     wmText,
     fx,
     fxIntensity: fxLevel,
+    mirror,
     focusX,
     focusY
   }));
+
+  async function setRearTorch(enable) {
+    try {
+      const stream = video && video.srcObject;
+      const track = stream && stream.getVideoTracks && stream.getVideoTracks()[0];
+      if (!track || !track.getCapabilities) return false;
+      const caps = track.getCapabilities();
+      if (!caps || !caps.torch) return false;
+      await track.applyConstraints({ advanced: [{ torch: Boolean(enable) }] });
+      torchOn = Boolean(enable);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   function setEvValue(nextEv) {
     const num = Number(nextEv);
@@ -374,9 +442,21 @@ if (!baseEngine) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `fx-chip${item.id === fx ? ' active' : ''}`;
-      btn.textContent = item.name;
+      const sw = document.createElement('span');
+      sw.className = 'fx-swatch';
+      sw.style.background = item.swatch || 'linear-gradient(135deg,#2b303c,#12151c)';
+      const lbl = document.createElement('span');
+      lbl.textContent = item.name;
+      btn.appendChild(sw);
+      btn.appendChild(lbl);
       btn.addEventListener('click', () => {
         fx = item.id;
+        if (fx !== 'none' && preset === -1) {
+          preset = 0;
+          baseEngine.setPreset(0);
+          settings.set('preset', 0);
+          applyPresetUi();
+        }
         settings.set('fx', fx);
         renderFxChips();
         applyCanvasVisuals();
@@ -385,6 +465,12 @@ if (!baseEngine) {
     });
     try { if (fxIntensityEl && typeof fxIntensityEl === 'object') fxIntensityEl.value = String(fxLevel); } catch (_) {}
     if (fxIntensityVal) fxIntensityVal.textContent = `${fxLevel}%`;
+  }
+
+  function applyPresetUi() {
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      b.classList.toggle('active', parseInt(b.dataset.preset, 10) === preset);
+    });
   }
 
   function applyLiveUi() {
@@ -397,7 +483,7 @@ if (!baseEngine) {
     if (!flashToggle) return;
     const labels = { off: '⚡ OFF', on: '⚡ ON', auto: '⚡ AUTO' };
     flashToggle.textContent = labels[flash] || '⚡ OFF';
-    flashToggle.classList.toggle('active', flash !== 'off');
+    flashToggle.classList.toggle('active', flash !== 'off' || torchOn);
   }
 
   function applyTimerUi() {
@@ -454,12 +540,38 @@ if (!baseEngine) {
     }
   }
 
+  function selectOriginalPure() {
+    preset = -1;
+    fx = 'none';
+    showDate = false;
+    wmEnabled = false;
+    setEvValue(0);
+    baseEngine.setPreset(0);
+    settings.set('preset', -1);
+    settings.set('fx', 'none');
+    settings.set('date', false);
+    settings.set('wmEnabled', false);
+    applyPresetUi();
+    applyDateUi();
+    applyWatermarkUi();
+    renderFxChips();
+    applyCanvasVisuals();
+  }
+
   async function triggerFlashIfNeeded() {
     const shouldFlash = flash === 'on' || (flash === 'auto' && ev < 0.2);
-    if (!shouldFlash || !screenFlash) return;
-    screenFlash.classList.add('active');
-    await sleep(140);
-    screenFlash.classList.remove('active');
+    if (!shouldFlash) return;
+    const usedRearTorch = await setRearTorch(true);
+    if (!usedRearTorch && screenFlash) {
+      screenFlash.classList.add('active');
+    }
+    await sleep(220);
+    if (usedRearTorch && flash !== 'on') {
+      await setRearTorch(false);
+    }
+    if (screenFlash) {
+      screenFlash.classList.remove('active');
+    }
   }
 
   async function runCountdownIfNeeded() {
@@ -568,7 +680,6 @@ if (!baseEngine) {
       ctx.drawImage(tempImg, 0, 0, w, h);
       ctx.filter = 'none';
 
-      // Micro-nitidez / realce de borde suave
       const up = document.createElement('canvas');
       up.width = w;
       up.height = h;
@@ -624,7 +735,7 @@ if (!baseEngine) {
     }
 
     if (forInstagramStory) {
-      notify('Archivo listo para tu Historia de Instagram: se abrió la descarga y el acceso directo.');
+      notify('Archivo listo para tu Historia de Instagram: descarga abierta.');
       if (downloadLink) downloadLink.click();
       setTimeout(() => {
         window.location.href = 'instagram://story-camera';
@@ -638,11 +749,8 @@ if (!baseEngine) {
     }
   }
 
-  baseEngine.setPreset(saved.preset);
-  document.querySelectorAll('.preset-btn').forEach(b => {
-    b.classList.toggle('active', parseInt(b.dataset.preset, 10) === saved.preset);
-  });
-
+  baseEngine.setPreset(Math.max(0, preset));
+  applyPresetUi();
   renderFxChips();
   applyLiveUi();
   applyFlashUi();
@@ -659,6 +767,7 @@ if (!baseEngine) {
     fxDrawerToggle.addEventListener('click', () => {
       quickDrawer.classList.remove('open');
       drawerToggle.setAttribute('aria-expanded', 'false');
+      if (originalPopover) originalPopover.classList.remove('open');
       const isOpen = fxDrawer.classList.toggle('open');
       fxDrawerToggle.setAttribute('aria-expanded', String(isOpen));
     });
@@ -684,17 +793,57 @@ if (!baseEngine) {
 
   if (fxResetBtn) {
     fxResetBtn.addEventListener('click', () => {
-      fx = 'none';
-      settings.set('fx', fx);
-      renderFxChips();
-      applyCanvasVisuals();
+      selectOriginalPure();
+    });
+  }
+
+  if (origPureBtn) {
+    origPureBtn.addEventListener('click', () => {
+      selectOriginalPure();
+      if (originalPopover) originalPopover.classList.remove('open');
+      notify('Modo ORIGINAL activo: imagen limpia sin filtros ni sellos.');
+    });
+  }
+
+  if (origTorchPulseBtn) {
+    origTorchPulseBtn.addEventListener('click', async () => {
+      const nextState = !torchOn;
+      const ok = await setRearTorch(nextState);
+      if (!ok && screenFlash) {
+        screenFlash.classList.toggle('active', nextState);
+        torchOn = nextState;
+      }
+      applyFlashUi();
+      notify(torchOn ? 'Flash activado.' : 'Flash apagado.');
+    });
+  }
+
+  if (origResetAllBtn) {
+    origResetAllBtn.addEventListener('click', () => {
+      selectOriginalPure();
+      showGrid = false;
+      timer = 0;
+      mode = 'photo';
+      applyGridUi();
+      applyTimerUi();
+      applyModeUi();
+      settings.set('grid', false);
+      settings.set('timer', 0);
+      settings.set('mode', 'photo');
+      if (originalPopover) originalPopover.classList.remove('open');
+      notify('Todo restablecido a estado ORIGINAL.');
     });
   }
 
   if (flashToggle) {
-    flashToggle.addEventListener('click', () => {
+    flashToggle.addEventListener('click', async () => {
       const order = ['off', 'on', 'auto'];
       flash = order[(order.indexOf(flash) + 1) % order.length];
+      if (flash === 'on') {
+        await setRearTorch(true);
+      } else {
+        await setRearTorch(false);
+      }
       applyFlashUi();
       settings.set('flash', flash);
     });
@@ -781,10 +930,23 @@ if (!baseEngine) {
   }
 
   document.querySelectorAll('.preset-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    btn.addEventListener('click', (e) => {
       const n = parseInt(btn.dataset.preset, 10);
+      if (n === -1) {
+        const clickedChevron = e.target && e.target.id === 'originalChevron';
+        if (preset === -1 && originalPopover) {
+          originalPopover.classList.toggle('open');
+        } else {
+          selectOriginalPure();
+          if (clickedChevron && originalPopover) {
+            originalPopover.classList.add('open');
+          }
+        }
+        return;
+      }
+      if (originalPopover) originalPopover.classList.remove('open');
+      preset = n;
+      applyPresetUi();
       baseEngine.setPreset(n);
       settings.set('preset', n);
     });
@@ -812,6 +974,7 @@ if (!baseEngine) {
   drawerToggle.addEventListener('click', () => {
     fxDrawer.classList.remove('open');
     fxDrawerToggle.setAttribute('aria-expanded', 'false');
+    if (originalPopover) originalPopover.classList.remove('open');
     const isOpen = quickDrawer.classList.toggle('open');
     drawerToggle.setAttribute('aria-expanded', String(isOpen));
   });
@@ -830,6 +993,7 @@ if (!baseEngine) {
 
   $('flipBtn').addEventListener('click', async () => {
     if (busy || camera.isBusy() || isRecordingVideo) return;
+    await setRearTorch(false);
     baseEngine.setStatic(null);
     await camera.flip();
   });
@@ -847,6 +1011,7 @@ if (!baseEngine) {
   });
 
   shutterBtn.addEventListener('click', async () => {
+    if (originalPopover) originalPopover.classList.remove('open');
     if (mode === 'video') {
       if (isRecordingVideo) {
         stopVideoRecording();
@@ -921,6 +1086,7 @@ if (!baseEngine) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       if (isRecordingVideo) stopVideoRecording();
+      setRearTorch(false);
       baseEngine.setPaused(true);
       hideTimer = setTimeout(() => camera.stop(), 15000);
     } else {

@@ -22,12 +22,12 @@
     <header class="top-bar">
       <div class="top-left-group">
         <button id="fxDrawerToggle" class="pill-btn glass-surface" type="button" aria-expanded="false" aria-controls="fxDrawer">
-          ✦ FX / 2000s
+          ✦ Filtros
         </button>
         <div class="brand">AURA <span>35</span></div>
       </div>
       <div class="top-actions">
-        <button id="flashToggle" class="pill-btn glass-surface" type="button" title="Flash">⚡ OFF</button>
+        <button id="flashToggle" class="pill-btn glass-surface" type="button" title="Flash trasero / interactivo">⚡ OFF</button>
         <button id="liveToggle" class="pill-btn glass-surface" type="button">
           <span class="live-dot"></span>
           <span id="liveLabel">LIVE</span>
@@ -38,23 +38,24 @@
       </div>
     </header>
 
-    <section id="fxDrawer" class="fx-drawer glass-surface" aria-label="Filtros 2000s, Retro y Tendencias">
+    <section id="fxDrawer" class="fx-drawer glass-surface" aria-label="Filtros, Belleza, B&N Elegante, 2000s y Tendencias">
       <div class="fx-header">
-        <span class="fx-title">Estudio FX · 2000s · Retro · Tendencias</span>
-        <button id="fxResetBtn" class="pill-btn glass-surface" type="button">Normal</button>
+        <span class="fx-title">Filtros · Belleza · B&amp;N · 2000s · Tendencias</span>
+        <button id="fxResetBtn" class="pill-btn glass-surface" type="button">Original</button>
       </div>
-      <div id="fxCats" class="fx-cats" role="tablist" aria-label="Categorías de efectos">
-        <button class="fx-cat-btn active" data-cat="all" type="button">Todos (18)</button>
+      <div id="fxCats" class="fx-cats" role="tablist" aria-label="Categorías de filtros">
+        <button class="fx-cat-btn active" data-cat="all" type="button">Todos (22)</button>
+        <button class="fx-cat-btn" data-cat="beauty" type="button">Belleza &amp; Pestañas</button>
+        <button class="fx-cat-btn" data-cat="bw" type="button">B&amp;N Elegante</button>
         <button class="fx-cat-btn" data-cat="y2k" type="button">2000s / Digicam</button>
         <button class="fx-cat-btn" data-cat="retro" type="button">Retro / 90s</button>
         <button class="fx-cat-btn" data-cat="trend" type="button">Tendencias</button>
-        <button class="fx-cat-btn" data-cat="color" type="button">Color</button>
       </div>
       <div id="fxGrid" class="fx-grid"></div>
       <div class="fx-intensity-row">
-        <span>Intensidad FX</span>
+        <span>Intensidad del filtro</span>
         <div class="ev-controls">
-          <input id="fxLevelSlider" class="ev-slider" type="range" min="0" max="100" step="5" value="80" aria-label="Intensidad del efecto" />
+          <input id="fxLevelSlider" class="ev-slider" type="range" min="0" max="100" step="5" value="80" aria-label="Intensidad del filtro" />
           <span id="fxIntensityVal" class="ev-val">80%</span>
         </div>
       </div>
@@ -78,8 +79,8 @@
       </div>
 
       <div class="drawer-row">
-        <span>Espejo selfie</span>
-        <button id="mirrorToggle" class="pill-btn glass-surface" type="button">ON</button>
+        <span>Espejo (derecha/izquierda)</span>
+        <button id="mirrorToggle" class="pill-btn glass-surface" type="button">OFF</button>
       </div>
 
       <div class="drawer-row">
@@ -89,7 +90,7 @@
 
       <div class="drawer-row">
         <span>Fechador '98</span>
-        <button id="dateToggle" class="pill-btn glass-surface" type="button">ON</button>
+        <button id="dateToggle" class="pill-btn glass-surface" type="button">OFF</button>
       </div>
 
       <div class="wm-box">
@@ -104,7 +105,7 @@
       </div>
 
       <div class="drawer-note">
-        Toca el visor para enfocar/exponer. Retrato, FX, fechador '98 y marca de agua se aplican en foto, video y clip Live.
+        Toca el visor para enfocar/exponer. En ORIGINAL la foto sale limpia sin filtros ni sellos iniciales.
       </div>
     </section>
 
@@ -134,6 +135,12 @@
     <div id="liveBadge" class="live-indicator">● GRABANDO...</div>
 
     <footer class="bottom-panel">
+      <div id="originalPopover" class="original-popover glass-surface" aria-label="Opciones de Original">
+        <button id="origPureBtn" class="pill-btn glass-surface" type="button">Foto sin filtros</button>
+        <button id="origTorchPulseBtn" class="pill-btn glass-surface" type="button">Flash trasero ✦</button>
+        <button id="origResetAllBtn" class="pill-btn glass-surface" type="button">Limpiar todo</button>
+      </div>
+
       <div class="mode-switch glass-surface" role="tablist" aria-label="Modo de captura">
         <button class="mode-btn active" data-mode="photo" type="button">FOTO</button>
         <button class="mode-btn" data-mode="portrait" type="button">RETRATO</button>
@@ -141,7 +148,11 @@
       </div>
 
       <div class="presets" id="presetBar">
-        <button class="preset-btn active" data-preset="0" type="button">PORTRA 400</button>
+        <button class="preset-btn active" data-preset="-1" type="button">
+          <span>ORIGINAL</span>
+          <span id="originalChevron" aria-hidden="true">▾</span>
+        </button>
+        <button class="preset-btn" data-preset="0" type="button">PORTRA 400</button>
         <button class="preset-btn" data-preset="1" type="button">CINE 800T</button>
         <button class="preset-btn" data-preset="2" type="button">SUPER 8</button>
         <button class="preset-btn" data-preset="3" type="button">NOIR 400</button>
