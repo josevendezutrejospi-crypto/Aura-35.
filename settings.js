@@ -1,7 +1,7 @@
 const KEY = 'aura35:settings';
 const DEFAULTS = {
   v: 6,
-  live: true,
+  live: false,
   date: false,
   grid: false,
   mode: 'photo',
@@ -11,7 +11,7 @@ const DEFAULTS = {
   flash: 'off',
   timer: 0,
   mirror: false,
-  glassLevel: 75
+  glassLevel: 100
 };
 let state = { ...DEFAULTS };
 

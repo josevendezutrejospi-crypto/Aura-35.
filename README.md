@@ -37,12 +37,29 @@ No abras `index.html` directamente como `file://`: los navegadores normalmente b
 ## Seguridad y privacidad
 El vídeo se procesa en el navegador y no se envía a un servidor. La cámara y el micrófono solo se solicitan después de pulsar el botón de activación.
 
+## v0.9.4 — Liquid Glass Gold
+Esta revisión visual añade el emblema de cámara 3D, superficies Liquid Glass de varias capas con reflejos cálidos, acentos dorados y un selector horizontal táctil Foto / Retrato / Video / Live. El motor de cámara y los módulos WebGL existentes se mantienen.
 
-## AURA 35 Liquid Glass Gold (v0.9.4)
-- Interfaz actualizada a Liquid Glass oscuro con acentos dorados/amarillos.
-- Selector horizontal táctil con Foto, Retrato, Video y Live.
-- El modo activo se centra suavemente y se ilumina con cristal dorado.
-- En el modo Live se exportan dos archivos: clip de movimiento y foto fija acompañante.
+Para probar la PWA, sirve el proyecto mediante HTTPS o localhost y concede permisos de cámara. El modo Live web guarda los recursos que soporta el navegador; no equivale por sí solo al formato Live Photo nativo de Apple.
 
-### Nota sobre Live Photo de Apple
-Una PWA no puede crear ni guardar directamente un activo Live Photo nativo en la fototeca de iOS. Apple requiere un par de recursos con metadatos de emparejamiento y la integración de Fotos/AVFoundation que no está expuesta a una página web. Esta versión ofrece una pareja JPG + vídeo descargable/compartible, no un Live Photo nativo. En Android y otros navegadores el vídeo puede ser WebM según soporte.
+## AURA 35 Liquid Glass Atelier v0.9.5
+
+Esta revisión es una actualización visual sobre la base v0.9.4. Conserva el motor WebGL y los módulos de cámara/captura existentes.
+
+### Cambios visuales
+- Nuevo emblema de cámara 3D en cristal transparente con óptica oscura y acentos oro/ámbar.
+- Iconos de instalación y Apple touch icon actualizados con el mismo emblema.
+- Material Liquid Glass con capas translúcidas, reflejos especulares, bordes ópticos, blur y saturación reforzados.
+- Paleta nocturna más limpia con tipografía marfil y oro champán; se eliminan mezclas visuales ajenas a la identidad elegida.
+- Visor con marco óptico, reflejos y profundidad más refinados.
+- Barra de modos con desplazamiento horizontal táctil y centrado suave del modo seleccionado: Foto, Retrato, Video y Live.
+- Obturador y controles flotantes con acabado de vidrio multicapa.
+- Panel de ajustes con superficie de cristal más profunda.
+
+### Verificación realizada
+- `node --check` para los módulos JavaScript principales.
+- Referencias locales de `index.html` verificadas.
+- JSON del manifest validado.
+- Recursos precargados por el service worker verificados.
+
+La comprobación estática no sustituye una prueba real de cámara, grabación, rendimiento GPU o permisos en cada dispositivo. La integración en GitHub Pages y la prueba en Android/iOS quedan pendientes de revisión.

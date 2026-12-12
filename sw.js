@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'aura35-v0.9.4';
+const CACHE_VERSION = 'aura35-v0.9.5';
 const ASSETS = [
   './',
   './index.html',
@@ -15,7 +15,8 @@ const ASSETS = [
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './aura35-logo.png'
 ];
 
 self.addEventListener('install', (e) => {

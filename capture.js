@@ -27,7 +27,7 @@ export function live({ canvas, engine, onStart }) {
 
     const p = perf.profile();
     const chunks = [];
-    let stream, recorder, timer, stillBlob = null;
+    let stream, recorder, timer;
 
     const cleanup = () => {
       clearTimeout(timer);
@@ -50,34 +50,11 @@ export function live({ canvas, engine, onStart }) {
         if (!chunks.length) return fail('grabación vacía', false);
         const mime = type.split(';')[0];
         const ext = mime === 'video/mp4' ? 'mp4' : 'webm';
-        const stamp = Date.now();
-        resolve({
-          blob: new Blob(chunks, { type: mime }),
-          name: `aura35-live-${stamp}.${ext}`,
-          isVideo: true,
-          stillBlob,
-          stillName: `aura35-live-${stamp}.jpg`,
-          livePair: true
-        });
+        resolve({ blob: new Blob(chunks, { type: mime }), name: `aura35-live-${Date.now()}.${ext}`, isVideo: true });
       };
-      // Guarda también el fotograma fijo que acompaña al clip de movimiento.
-      // En la web se exportan como pareja JPG + vídeo; iOS no permite crear
-      // un activo Live Photo nativo desde una PWA.
-      canvas.toBlob(blob => {
-        if (!blob) {
-          cleanup();
-          return fail('no se pudo crear la foto fija', true);
-        }
-        stillBlob = blob;
-        perf.lock(true);
-        engine.lockSize(true);
-        try {
-          recorder.start();
-        } catch (e) {
-          cleanup();
-          fail('no se pudo iniciar', true);
-        }
-      }, 'image/jpeg', 0.95);
+      perf.lock(true);
+      engine.lockSize(true);
+      recorder.start();
     } catch (e) {
       console.error(e);
       cleanup();

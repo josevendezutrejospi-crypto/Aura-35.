@@ -239,13 +239,13 @@ if (!baseEngine) {
     const root = document.documentElement;
 
     root.style.setProperty('--glass-mix', mix.toFixed(3));
-    root.style.setProperty('--graffiti-mix', graffitiMix.toFixed(3));
+    root.style.setProperty('--graffiti-mix', '0');
     root.style.setProperty('--glass-blur', `${Math.round(8 + mix * 32)}px`);
     root.style.setProperty('--glass-saturate', `${Math.round(130 + mix * 120)}%`);
     root.style.setProperty('--glass-opacity', (0.76 - mix * 0.36).toFixed(3));
     root.style.setProperty('--glass-spec-opacity', (0.45 + mix * 0.55).toFixed(3));
 
-    document.body.dataset.styleMode = clamped < 35 ? 'graffiti' : (clamped >= 80 ? 'liquid-extreme' : 'liquid');
+    document.body.dataset.styleMode = 'liquid-gold';
     if (glassSlider && Number(glassSlider.value) !== clamped) glassSlider.value = String(clamped);
     if (glassPct) glassPct.textContent = `${clamped}%`;
   }
@@ -335,7 +335,7 @@ if (!baseEngine) {
 
   function applyLiveUi() {
     if (liveLabel) liveLabel.textContent = isLive ? 'LIVE ON' : 'LIVE OFF';
-    liveToggle.classList.toggle('live-on', isLive);
+    if (liveToggle) liveToggle.classList.toggle('live-on', isLive);
     shutterBtn.classList.toggle('live-mode', isLive && mode !== 'video');
   }
 
@@ -376,11 +376,7 @@ if (!baseEngine) {
 
   function applyModeUi() {
     document.querySelectorAll('.mode-btn').forEach(btn => {
-      const active = btn.dataset.mode === mode;
-      btn.classList.toggle('active', active);
-      if (active && btn.scrollIntoView) {
-        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
+      btn.classList.toggle('active', btn.dataset.mode === 'live' ? (isLive && mode !== 'video') : (btn.dataset.mode === mode));
     });
     if (viewport) {
       viewport.classList.toggle('portrait-active', mode === 'portrait');
@@ -651,18 +647,28 @@ if (!baseEngine) {
     btn.addEventListener('click', () => {
       if (isRecordingVideo) stopVideoRecording();
       const nextMode = btn.dataset.mode;
-      mode = ['portrait', 'video', 'live'].includes(nextMode) ? nextMode : 'photo';
-      applyModeUi();
-      settings.set('mode', mode);
-      if (mode === 'portrait') {
-        applyFocusVisual(true);
+      if (nextMode === 'live') {
+        mode = 'photo';
+        isLive = true;
+        settings.set('live', true);
+        applyLiveUi();
+      } else {
+        mode = (nextMode === 'portrait' || nextMode === 'video') ? nextMode : 'photo';
+        isLive = false;
+        settings.set('live', false);
+        applyLiveUi();
       }
+      applyModeUi();
+      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      settings.set('mode', mode);
+      if (mode === 'portrait') applyFocusVisual(true);
     });
   });
 
-  liveToggle.addEventListener('click', () => {
+  if (liveToggle) liveToggle.addEventListener('click', () => {
     isLive = !isLive;
     applyLiveUi();
+    applyModeUi();
     settings.set('live', isLive);
   });
 
@@ -727,13 +733,13 @@ if (!baseEngine) {
       await runCountdownIfNeeded();
       await triggerFlashIfNeeded();
 
-      if ((mode === 'live' || isLive) && !baseEngine.hasStatic()) {
+      if (isLive && !baseEngine.hasStatic()) {
         try {
           showPreview(await capture.live({
             canvas,
             engine,
             onStart: () => {
-              liveToggle.classList.add('recording');
+              if (liveToggle) liveToggle.classList.add('recording');
               if (badge) {
                 badge.textContent = '● GRABANDO LIVE...';
                 badge.classList.add('recording');
@@ -751,7 +757,7 @@ if (!baseEngine) {
             notify('No se pudo grabar el clip.');
           }
         } finally {
-          liveToggle.classList.remove('recording');
+          if (liveToggle) liveToggle.classList.remove('recording');
           if (badge) {
             badge.classList.remove('recording');
             badge.style.display = 'none';

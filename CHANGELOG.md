@@ -15,3 +15,11 @@
 
 ## 0.1.0 — Fase 0 + PWA base
 - Estabilización, formato de MediaRecorder, compartir/descarga, safe areas, PWA base.
+
+## v0.9.4 — Liquid Glass Gold
+- Rediseño de interfaz hacia Liquid Glass oscuro en capas, con reflejos ópticos y acentos champagne/dorados.
+- Nuevo emblema de cámara 3D Liquid Glass Gold y actualización de los iconos PWA.
+- Selector táctil horizontal con Foto, Retrato, Video y Live en una sola barra deslizable.
+- Live ahora se elige desde la barra de modos; Foto, Retrato y Video desactivan ese modo al seleccionarse.
+- Se retiró el bloque de diagnóstico antiguo que desregistraba el service worker y borraba todas las cachés tras unos segundos.
+- Se incrementó la versión de caché del service worker para forzar la actualización de recursos.

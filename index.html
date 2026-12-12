@@ -4,17 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>AURA 35</title>
+  <title>AURA 35 — Liquid Glass Atelier</title>
   <meta name="theme-color" content="#040507" />
-  <link rel="manifest" href="./manifest.webmanifest?v=094" />
+  <link rel="manifest" href="./manifest.webmanifest?v=095" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="AURA 35" />
-  <link rel="stylesheet" href="./tokens.css?v=094" />
-  <link rel="stylesheet" href="./glass.css?v=094" />
-  <link rel="stylesheet" href="./app.css?v=094" />
+  <link rel="stylesheet" href="./tokens.css?v=095" />
+  <link rel="stylesheet" href="./glass.css?v=095" />
+  <link rel="stylesheet" href="./app.css?v=095" />
 </head>
 <body>
   <div id="screenFlash" class="screen-flash" aria-hidden="true"></div>
@@ -22,15 +22,11 @@
   <div class="app-shell">
     <header class="top-bar">
       <div class="top-left-group">
-        <div class="brand">AURA <span>35</span></div>
-        <span class="ver-pill">v0.9</span>
+        <div class="brand"><img class="brand-logo" src="./aura35-logo.png?v=095" alt="AURA 35 cámara de cristal" /><span class="brand-name">AURA <b>35</b></span></div>
+        <span class="ver-pill">v0.9.5</span>
       </div>
       <div class="top-actions">
         <button id="flashToggle" class="pill-btn glass-surface" type="button" title="Flash trasero / interactivo">⚡ OFF</button>
-        <button id="liveToggle" class="pill-btn glass-surface" type="button">
-          <span class="live-dot"></span>
-          <span id="liveLabel">LIVE</span>
-        </button>
         <button id="drawerToggle" class="pill-btn glass-surface" type="button" aria-expanded="false" aria-controls="quickDrawer">
           Ajustes ▾
         </button>
@@ -86,7 +82,7 @@
       </div>
 
       <div class="drawer-note">
-        Toca el visor para enfocar/exponer. Desliza para elegir Foto, Retrato, Video o Live.
+        Toca el visor para enfocar/exponer. Modos activos: Foto, Retrato, Video y LIVE.
       </div>
     </section>
 
@@ -119,7 +115,7 @@
         <button class="mode-btn active" data-mode="photo" type="button">FOTO</button>
         <button class="mode-btn" data-mode="portrait" type="button">RETRATO</button>
         <button class="mode-btn" data-mode="video" type="button">VIDEO</button>
-        <button class="mode-btn" data-mode="live" type="button">LIVE</button>
+        <button class="mode-btn" data-mode="live" type="button"><span class="mode-live-dot"></span>LIVE</button>
       </div>
 
       <div class="shutter-row">
@@ -147,38 +143,8 @@
     </div>
   </div>
 
-  <script>
-  (function () {
-    function show(t) {
-      var d = document.getElementById('dbg');
-      if (!d) {
-        d = document.createElement('div'); d.id = 'dbg';
-        d.style.cssText = 'position:fixed;left:8px;right:8px;top:90px;z-index:999;background:#400;color:#fff;font:12px/1.4 monospace;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-all;';
-        document.body.appendChild(d);
-      }
-      d.textContent += t + '\n';
-    }
-    window.addEventListener('error', function (e) {
-      if (e.target && e.target.src) show('No cargó: ' + e.target.src);
-      else show('Error: ' + e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
-    }, true);
-    window.addEventListener('unhandledrejection', function (e) {
-      show('Fallo: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
-    });
-    setTimeout(function () {
-      if (window.__auraBoot) return;
-      show('AURA 35 no arrancó. Revisando archivos...');
-      ['main.js','engine.js','camera.js','capture.js','perf.js','settings.js','ui.js'].forEach(function (f) {
-        fetch('./' + f, { cache: 'no-store' }).then(function (r) {
-          show(f + ' -> ' + r.status + (r.ok ? ' OK' : ' NO ENCONTRADO'));
-        }).catch(function () { show(f + ' -> error de red'); });
-      });
-      if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
-      if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
-    }, 3500);
-  })();
-  </script>
-  <script type="module" src="./main.js?v=094"></script>
+
+  <script type="module" src="./main.js?v=095"></script>
 </body>
 </html>
 
