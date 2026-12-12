@@ -27,3 +27,4 @@ PWA gratuita de cámara con estética de película analógica (35 mm, Super 8). 
 - El clip de 3 s es mp4/webm, no un Live Photo nativo de iOS.
 - Iconos provisionales; sustituir por los definitivos.
 - Si se cambia un archivo, subir `CACHE_VERSION` en `sw.js` o los usuarios verán la versión vieja.
+- 
