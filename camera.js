@@ -38,7 +38,7 @@ export function createCamera(video, notify) {
     if (!(await start())) facing = prev;
   }
 
-  return { start, stop, flip, isBusy: () => busy, isActive: () => !!video.srcObject, isFront: () => facing === 'user' };
+  return { start, stop, flip, isBusy: () => busy, isActive: () => !!video.srcObject };
 }
 
 // Carga una foto subida y la reduce si excede el límite seguro de textura/canvas (evita canvas en blanco en iOS)

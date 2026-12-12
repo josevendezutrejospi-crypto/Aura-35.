@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,15 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>AURA 35</title>
   <meta name="theme-color" content="#040507" />
-  <link rel="manifest" href="./manifest.webmanifest?v=110" />
+  <link rel="manifest" href="./manifest.webmanifest?v=093" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="AURA 35" />
-  <link rel="stylesheet" href="./tokens.css?v=110" />
-  <link rel="stylesheet" href="./glass.css?v=110" />
-  <link rel="stylesheet" href="./app.css?v=110" />
+  <link rel="stylesheet" href="./tokens.css?v=093" />
+  <link rel="stylesheet" href="./glass.css?v=093" />
+  <link rel="stylesheet" href="./app.css?v=093" />
 </head>
 <body>
   <div id="screenFlash" class="screen-flash" aria-hidden="true"></div>
@@ -46,6 +47,11 @@
           <span id="evValue" class="ev-val">0.0 EV</span>
           <button id="evReset" class="pill-btn glass-surface ev-step-btn" type="button">0</button>
         </div>
+      </div>
+
+      <div class="drawer-row glass-level-row">
+        <span>Liquid Glass <strong id="glassPct">75%</strong></span>
+        <input id="glassSlider" class="ev-slider" type="range" min="0" max="100" step="1" value="75" aria-label="Intensidad Liquid Glass" />
       </div>
 
       <div class="drawer-row">
@@ -111,9 +117,8 @@
     <footer class="bottom-panel">
       <div class="mode-switch glass-surface" role="tablist" aria-label="Modo de captura">
         <button class="mode-btn active" data-mode="photo" type="button">FOTO</button>
-        <button class="mode-btn" data-mode="video" type="button">VIDEO</button>
         <button class="mode-btn" data-mode="portrait" type="button">RETRATO</button>
-        <button class="mode-btn" data-mode="live" type="button">LIVE</button>
+        <button class="mode-btn" data-mode="video" type="button">VIDEO</button>
       </div>
 
       <div class="shutter-row">
@@ -172,6 +177,7 @@
     }, 3500);
   })();
   </script>
-  <script type="module" src="./main.js?v=110"></script>
+  <script type="module" src="./main.js?v=093"></script>
 </body>
 </html>
+
