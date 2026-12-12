@@ -55,6 +55,38 @@
     </div>
   </div>
 
+  <script>
+  /* Autodiagnóstico: si la app no arranca, muestra en pantalla qué falló */
+  (function () {
+    function show(t) {
+      var d = document.getElementById('dbg');
+      if (!d) {
+        d = document.createElement('div'); d.id = 'dbg';
+        d.style.cssText = 'position:fixed;left:8px;right:8px;top:90px;z-index:999;background:#400;color:#fff;font:12px/1.4 monospace;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-all;';
+        document.body.appendChild(d);
+      }
+      d.textContent += t + '\n';
+    }
+    window.addEventListener('error', function (e) {
+      if (e.target && e.target.src) show('No cargó: ' + e.target.src);
+      else show('Error: ' + e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) {
+      show('Fallo: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
+    });
+    setTimeout(function () {
+      if (window.__auraBoot) return;
+      show('AURA 35 no arrancó. Revisando archivos...');
+      ['main.js','engine.js','camera.js','capture.js','perf.js','settings.js','ui.js'].forEach(function (f) {
+        fetch('./' + f, { cache: 'no-store' }).then(function (r) {
+          show(f + ' -> ' + r.status + (r.ok ? ' OK' : ' NO ENCONTRADO'));
+        }).catch(function () { show(f + ' -> error de red'); });
+      });
+      if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+      if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
+    }, 3500);
+  })();
+  </script>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
