@@ -1,217 +1,291 @@
 (() => {
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const video = $("cameraFeed");
-  const modes = [...document.querySelectorAll(".mode")];
-  const track = $("modeTrack"), modeWindow = $("modeWindow");
-  const state = { stream:null, facing:"environment", mode:"Foto", recording:false,
-    recorder:null, chunks:[], features:new Set(), lastUrl:null, timer:null, torch:false };
-  const toast = message => {
-    const el=$("toast"); el.textContent=message; el.classList.add("show");
-    clearTimeout(toast.handle); toast.handle=setTimeout(()=>el.classList.remove("show"),2100);
-  };
-  const isSecure = () => window.isSecureContext || location.hostname==="localhost";
+  const video = document.getElementById('video');
+  const canvas = document.getElementById('glCanvas');
+  const liveToggle = document.getElementById('liveToggle');
+  const dateToggle = document.getElementById('dateToggle');
+  const liveBadge = document.getElementById('liveBadge');
+  const flipBtn = document.getElementById('flipBtn');
+  const shutterBtn = document.getElementById('shutterBtn');
+  const uploadInput = document.getElementById('uploadInput');
+  const previewModal = document.getElementById('previewModal');
+  const mediaContainer = document.getElementById('mediaContainer');
+  const downloadLink = document.getElementById('downloadLink');
+  const closeModal = document.getElementById('closeModal');
+  const presetButtons = Array.from(document.querySelectorAll('.preset-btn'));
+
+  if (!video || !canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let stream = null;
+  let facingMode = 'environment';
+  let isLive = true;
+  let showDate = true;
+  let isRecording = false;
+  let isFlipping = false;
+  let currentPreset = 0;
+  let currentUrl = null;
+  let staticImg = null;
+  let rafId = null;
+
+  const PRESET_FILTERS = [
+    'contrast(1.04) saturate(1.08)',
+    'contrast(1.12) saturate(1.15) hue-rotate(-8deg)',
+    'contrast(1.06) saturate(1.22) sepia(0.18)',
+    'grayscale(1) contrast(1.25)'
+  ];
+
+  function revokeUrl() {
+    if (currentUrl) {
+      URL.revokeObjectURL(currentUrl);
+      currentUrl = null;
+    }
+  }
+
+  function showNotice(msg) {
+    let box = document.getElementById('auraNotice');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'auraNotice';
+      box.style.cssText =
+        'position:fixed;bottom:140px;left:50%;transform:translateX(-50%);background:#202225;color:#F1EFE8;border:1px solid #D69B55;padding:8px 14px;border-radius:10px;font-size:12px;z-index:40;max-width:90%;text-align:center;';
+      document.body.appendChild(box);
+    }
+    box.textContent = msg;
+    box.style.display = 'block';
+    clearTimeout(box._timer);
+    box._timer = setTimeout(() => {
+      box.style.display = 'none';
+    }, 2800);
+  }
 
   async function startCamera() {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      toast("Este navegador no permite acceder a la cámara. Usa HTTPS.");
-      $("cameraStatus")?.remove(); return;
+    if (isFlipping) return;
+    isFlipping = true;
+    staticImg = null;
+
+    if (stream) {
+      stream.getTracks().forEach((t) => t.stop());
+      stream = null;
     }
-    if (!isSecure()) {
-      toast("Abre AURA 35 mediante HTTPS para usar la cámara.");
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showNotice('Cámara no disponible en este navegador. Usa "+" para subir foto.');
+      isFlipping = false;
       return;
     }
+
     try {
-      if (state.stream) state.stream.getTracks().forEach(t=>t.stop());
-      state.stream = await navigator.mediaDevices.getUserMedia({
-        audio:true,
-        video:{facingMode:{ideal:state.facing},width:{ideal:1920},height:{ideal:1080}}
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
       });
-      video.srcObject=state.stream;
+      video.srcObject = stream;
       await video.play();
-      $("cameraMessage").classList.add("hidden");
-      const track=state.stream.getVideoTracks()[0];
-      const label=track.getSettings().facingMode==="user"?"CÁMARA FRONTAL":"CÁMARA TRASERA";
-      $("statusText").textContent=label;
-      updateZoomAvailability();
-      toast("Cámara lista");
-    } catch(error) {
-      const messages={
-        NotAllowedError:"Permite el acceso a la cámara y al micrófono.",
-        NotFoundError:"No se encontró una cámara disponible.",
-        NotReadableError:"La cámara está siendo utilizada por otra aplicación.",
-        OverconstrainedError:"La cámara no admite esta configuración."
-      };
-      toast(messages[error.name]||"No se pudo iniciar la cámara.");
-      $("cameraMessage").classList.remove("hidden");
+    } catch (_) {
+      showNotice('Permiso de cámara denegado o no disponible. Usa "+" para subir foto.');
+    } finally {
+      isFlipping = false;
     }
   }
 
-  function centerMode() {
-    const item=modes.find(b=>b.dataset.mode===state.mode);
-    if(!item)return;
-    const offset=item.offsetLeft+item.offsetWidth/2-modeWindow.clientWidth/2;
-    track.style.transform=`translateX(calc(-50% - ${offset}px))`;
-  }
-  function setMode(mode) {
-    if(state.recording && mode!=="Video") stopRecording();
-    state.mode=mode;
-    modes.forEach(b=>{
-      const selected=b.dataset.mode===mode;
-      b.classList.toggle("selected",selected);
-      b.setAttribute("aria-pressed",String(selected));
-    });
-    $("modeTitle").textContent=mode.toUpperCase();
-    $("statusText").textContent=mode==="Live"?"LIVE":mode.toUpperCase();
-    $("shutterInner").classList.toggle("video",mode==="Video");
-    centerMode();
-  }
-  modes.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
-  let pointerX=0,pointerY=0;
-  modeWindow.addEventListener("pointerdown",e=>{pointerX=e.clientX;pointerY=e.clientY;modeWindow.setPointerCapture(e.pointerId)});
-  modeWindow.addEventListener("pointerup",e=>{
-    const dx=e.clientX-pointerX,dy=e.clientY-pointerY;
-    if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)){
-      const i=modes.findIndex(b=>b.dataset.mode===state.mode);
-      const next=Math.max(0,Math.min(modes.length-1,i+(dx<0?1:-1)));
-      setMode(modes[next].dataset.mode);
-    }
-  });
-  window.addEventListener("resize",centerMode);
+  function drawFrame() {
+    const source = staticImg || (video.readyState >= 2 ? video : null);
+    if (source && ctx) {
+      const w = staticImg ? staticImg.naturalWidth : (video.videoWidth || 1080);
+      const h = staticImg ? staticImg.naturalHeight : (video.videoHeight || 1920);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      ctx.save();
+      ctx.filter = PRESET_FILTERS[currentPreset] || 'none';
+      if (!staticImg && facingMode === 'user') {
+        ctx.translate(w, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(source, 0, 0, w, h);
+      ctx.restore();
 
-  function downloadBlob(blob,name) {
-    const url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1500);
-  }
-  function stamp(ctx,w,h) {
-    if(state.features.has("date")){
-      ctx.save();ctx.font=`${Math.max(13,w*.027)}px monospace`;ctx.fillStyle="rgba(255,255,255,.9)";
-      ctx.textAlign="right";ctx.shadowColor="#000";ctx.shadowBlur=4;
-      ctx.fillText(new Date().toLocaleString("es-PE"),w-22,h-24);ctx.restore();
+      if (showDate) {
+        ctx.save();
+        ctx.font = `600 ${Math.max(16, Math.round(w * 0.03))}px monospace`;
+        ctx.fillStyle = 'rgba(214, 155, 85, 0.85)';
+        ctx.textAlign = 'right';
+        ctx.fillText("'98", w - Math.round(w * 0.04), h - Math.round(h * 0.04));
+        ctx.restore();
+      }
     }
-    if(state.features.has("watermark")){
-      ctx.save();ctx.font=`600 ${Math.max(14,w*.03)}px sans-serif`;ctx.fillStyle="rgba(255,255,255,.88)";
-      ctx.textAlign="left";ctx.shadowColor="#000";ctx.shadowBlur=4;ctx.fillText("AURA 35",22,h-24);ctx.restore();
-    }
+    rafId = requestAnimationFrame(drawFrame);
   }
+
+  function openPreview(blob, isVideo) {
+    revokeUrl();
+    currentUrl = URL.createObjectURL(blob);
+    mediaContainer.innerHTML = '';
+
+    if (isVideo) {
+      const vid = document.createElement('video');
+      vid.src = currentUrl;
+      vid.controls = true;
+      vid.autoplay = true;
+      vid.loop = true;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.style.maxWidth = '100%';
+      vid.style.maxHeight = '65dvh';
+      mediaContainer.appendChild(vid);
+      downloadLink.download = `aura35-live.${blob.type.includes('mp4') ? 'mp4' : 'webm'}`;
+    } else {
+      const img = document.createElement('img');
+      img.src = currentUrl;
+      img.alt = 'Captura AURA 35';
+      img.style.maxWidth = '100%';
+      img.style.maxHeight = '65dvh';
+      mediaContainer.appendChild(img);
+      downloadLink.download = 'aura35-foto.jpg';
+    }
+
+    downloadLink.href = currentUrl;
+    previewModal.style.display = 'flex';
+  }
+
+  function pickMime() {
+    if (typeof MediaRecorder === 'undefined') return '';
+    const list = [
+      'video/mp4;codecs=avc1.42E01E',
+      'video/mp4',
+      'video/webm;codecs=vp9',
+      'video/webm;codecs=vp8',
+      'video/webm'
+    ];
+    return list.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+  }
+
   function capturePhoto() {
-    if(!state.stream||video.readyState<2){toast("Primero activa la cámara");return}
-    const settings=state.stream.getVideoTracks()[0].getSettings();
-    const canvas=document.createElement("canvas");
-    canvas.width=settings.width||video.videoWidth;canvas.height=settings.height||video.videoHeight;
-    const ctx=canvas.getContext("2d");
-    const mirror=state.features.has("mirror")&&state.facing==="user";
-    if(mirror){ctx.translate(canvas.width,0);ctx.scale(-1,1)}
-    ctx.drawImage(video,0,0,canvas.width,canvas.height);
-    if(mirror)ctx.setTransform(1,0,0,1,0,0);
-    stamp(ctx,canvas.width,canvas.height);
-    canvas.toBlob(blob=>{
-      if(blob){state.lastUrl=URL.createObjectURL(blob);downloadBlob(blob,`AURA35_${Date.now()}.jpg`);toast("Fotografía guardada")}
-      else toast("No se pudo generar la fotografía");
-    },"image/jpeg",.94);
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        showNotice('No se pudo generar la foto.');
+        return;
+      }
+      openPreview(blob, false);
+    }, 'image/jpeg', 0.92);
   }
-  async function startRecording(seconds=null) {
-    if(!state.stream){toast("Primero activa la cámara");return}
-    const mime=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
-    if(!window.MediaRecorder){toast("Este navegador no admite grabación");return}
+
+  function captureLive3s() {
+    const mimeType = pickMime();
+    if (!mimeType || !canvas.captureStream) {
+      showNotice('Grabación Live no soportada aquí; capturando foto.');
+      capturePhoto();
+      return;
+    }
+
     try {
-      const recordingStream=state.stream;
-      state.chunks=[];
-      state.recorder=new MediaRecorder(recordingStream,mime?{mimeType:mime}:undefined);
-      state.recorder.ondataavailable=e=>{if(e.data.size)state.chunks.push(e.data)};
-      state.recorder.onstop=()=>{
-        const blob=new Blob(state.chunks,{type:state.recorder.mimeType||"video/webm"});
-        downloadBlob(blob,`AURA35_${Date.now()}.webm`);
-        state.recording=false;$("shutterInner").classList.remove("recording");
-        toast("Vídeo guardado");
+      isRecording = true;
+      shutterBtn.disabled = true;
+      const recStream = canvas.captureStream(30);
+      const recorder = new MediaRecorder(recStream, { mimeType });
+      const chunks = [];
+
+      recorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
       };
-      state.recorder.start(250);state.recording=true;
-      $("shutterInner").classList.add("recording");toast("Grabando vídeo");
-      if(seconds){clearTimeout(state.timer);state.timer=setTimeout(stopRecording,seconds*1000)}
-    } catch(error){toast("No se pudo iniciar la grabación")}
-  }
-  function stopRecording(){
-    clearTimeout(state.timer);
-    if(state.recorder&&state.recorder.state!=="inactive")state.recorder.stop();
-  }
-  async function shutterAction(){
-    if(state.mode==="Video"){
-      if(state.recording)stopRecording();else await startRecording();
-      return;
+
+      recorder.onerror = () => {
+        isRecording = false;
+        shutterBtn.disabled = false;
+        if (liveBadge) liveBadge.style.display = 'none';
+        showNotice('Error grabando clip; capturando foto.');
+        capturePhoto();
+      };
+
+      recorder.onstart = () => {
+        if (liveBadge) liveBadge.style.display = 'inline-flex';
+        setTimeout(() => {
+          if (recorder.state === 'recording') {
+            recorder.requestData();
+            recorder.stop();
+          }
+        }, 3000);
+      };
+
+      recorder.onstop = () => {
+        isRecording = false;
+        shutterBtn.disabled = false;
+        if (liveBadge) liveBadge.style.display = 'none';
+        const blob = new Blob(chunks, { type: mimeType });
+        if (!blob.size) {
+          capturePhoto();
+          return;
+        }
+        openPreview(blob, true);
+      };
+
+      recorder.start(250);
+    } catch (_) {
+      isRecording = false;
+      shutterBtn.disabled = false;
+      if (liveBadge) liveBadge.style.display = 'none';
+      capturePhoto();
     }
-    if(state.mode==="Live"){
-      await startRecording(3);
-      setTimeout(()=>{if(state.recording)stopRecording()},3000);
-      toast("Live: clip de 3 segundos");
-      return;
-    }
-    const timer=state.features.has("timer")?3:0;
-    if(timer){let remaining=timer;toast(`Foto en ${remaining}…`);const interval=setInterval(()=>{remaining--;if(remaining>0)toast(`Foto en ${remaining}…`);else clearInterval(interval)},1000);setTimeout(capturePhoto,3000)}
-    else capturePhoto();
   }
-  $("shutterButton").addEventListener("click",shutterAction);
-  $("startCamera").addEventListener("click",startCamera);
-  $("switchCamera").addEventListener("click",async()=>{
-    state.facing=state.facing==="environment"?"user":"environment";
-    await startCamera();
-    video.style.transform=state.facing==="user"&&state.features.has("mirror")?"scaleX(-1)":"scaleX(1)";
+
+  if (liveBadge) liveBadge.style.display = 'none';
+
+  liveToggle?.addEventListener('click', () => {
+    isLive = !isLive;
+    liveToggle.textContent = isLive ? 'LIVE 3s: ON' : 'LIVE 3s: OFF';
+    liveToggle.classList.toggle('active', isLive);
+    shutterBtn.classList.toggle('live-mode', isLive);
   });
 
-  async function toggleTorch(){
-    const track=state.stream?.getVideoTracks()[0],caps=track?.getCapabilities?.();
-    if(!track){toast("Activa la cámara primero");return}
-    if(!caps?.torch){toast("El flash no está disponible en este dispositivo");return}
-    try{state.torch=!state.torch;await track.applyConstraints({advanced:[{torch:state.torch}]});$("flashButton").classList.toggle("active",state.torch)}
-    catch(e){state.torch=false;toast("No se pudo activar el flash")}
-  }
-  $("flashButton").addEventListener("click",toggleTorch);
+  dateToggle?.addEventListener('click', () => {
+    showDate = !showDate;
+    dateToggle.classList.toggle('active', showDate);
+  });
 
-  function toggleFeature(name){
-    const on=!state.features.has(name);on?state.features.add(name):state.features.delete(name);
-    document.querySelectorAll(`[data-action="${name}"]`).forEach(b=>b.classList.toggle("active",on));
-    const quickIds={grid:"gridButton",date:"dateButton",watermark:"watermarkButton"};
-    if(quickIds[name])$(quickIds[name]).classList.toggle("active",on);
-    if(name==="grid")$("gridOverlay").classList.toggle("hidden",!on);
-    if(name==="mirror")video.style.transform=on&&state.facing==="user"?"scaleX(-1)":"scaleX(1)";
-    if(name==="flash"){toggleTorch();return}
-    toast(`${name==="watermark"?"Marca de agua":name==="date"?"Fechador":name==="timer"?"Temporizador":name==="mirror"?"Espejo":"Cuadrícula"} ${on?"activado":"desactivado"}`);
-  }
-  document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>toggleFeature(b.dataset.action)));
-  [["gridButton","grid"],["dateButton","date"],["watermarkButton","watermark"]].forEach(([id,name])=>$(id).addEventListener("click",()=>toggleFeature(name)));
+  presetButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      presetButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentPreset = idx;
+    });
+  });
 
-  function openDrawer(open){$("controlsDrawer").classList.toggle("open",open);$("drawerScrim").classList.toggle("open",open)}
-  $("openControls").addEventListener("click",()=>openDrawer(true));
-  $("moreButton").addEventListener("click",()=>openDrawer(true));
-  $("closeControls").addEventListener("click",()=>openDrawer(false));
-  $("drawerScrim").addEventListener("click",()=>openDrawer(false));
+  flipBtn?.addEventListener('click', () => {
+    facingMode = facingMode === 'environment' ? 'user' : 'environment';
+    startCamera();
+  });
 
-  $("exposure").addEventListener("input",async e=>{
-    const value=Number(e.target.value);$("exposureValue").textContent=(value>0?"+":"")+value.toFixed(1);
-    const track=state.stream?.getVideoTracks()[0],caps=track?.getCapabilities?.();
-    if(caps?.exposureCompensation){
-      const range=caps.exposureCompensation;
-      try{await track.applyConstraints({advanced:[{exposureCompensation:Math.max(range.min,Math.min(range.max,value))}]})}catch(err){}
+  uploadInput?.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      staticImg = img;
+    };
+    img.src = URL.createObjectURL(file);
+  });
+
+  shutterBtn?.addEventListener('click', () => {
+    if (isRecording) return;
+    if (isLive && !staticImg) {
+      captureLive3s();
+    } else {
+      capturePhoto();
     }
   });
-  function updateZoomAvailability(){
-    const track=state.stream?.getVideoTracks()[0],range=track?.getCapabilities?.().zoom;
-    document.querySelectorAll("[data-zoom]").forEach(b=>b.disabled=!range);
-  }
-  document.querySelectorAll("[data-zoom]").forEach(b=>b.addEventListener("click",async()=>{
-    const track=state.stream?.getVideoTracks()[0],range=track?.getCapabilities?.().zoom;
-    if(!range){toast("Zoom óptico no disponible; usa el zoom de pantalla");return}
-    const value=Math.max(range.min,Math.min(range.max,Number(b.dataset.zoom)));
-    try{await track.applyConstraints({advanced:[{zoom:value}]});document.querySelectorAll("[data-zoom]").forEach(x=>x.classList.toggle("selected",x===b))}
-    catch(e){toast("No se pudo cambiar el zoom")}
-  }));
-  $("lastCapture").addEventListener("click",()=>toast(state.lastUrl?"La última foto se descargó en tu dispositivo":"Todavía no hay capturas"));
 
-  if(!window.isSecureContext&&location.hostname!=="localhost"){
-    $("cameraMessage").classList.remove("hidden");
-    $("startCamera").textContent="Abrir cámara requiere HTTPS";
-    $("startCamera").disabled=true;
-    $("cameraMessage").querySelector("small").textContent="Publica el sitio con HTTPS (por ejemplo, GitHub Pages) para permitir el acceso.";
-  }
-  requestAnimationFrame(centerMode);
+  closeModal?.addEventListener('click', () => {
+    previewModal.style.display = 'none';
+    revokeUrl();
+  });
+
+  startCamera();
+  rafId = requestAnimationFrame(drawFrame);
+
+  window.addEventListener('beforeunload', () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    if (stream) stream.getTracks().forEach((t) => t.stop());
+    revokeUrl();
+  });
 })();

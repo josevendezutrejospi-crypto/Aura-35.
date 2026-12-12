@@ -1,38 +1,32 @@
-# AURA 35 — cámara Liquid Glass (prototipo funcional)
+# AURA 35 — restauración adaptada del repositorio
 
-## Archivos
-- `index.html`: estructura de la interfaz.
-- `styles.css`: estilos Liquid Glass y diseño adaptable.
-- `app.js`: acceso a cámara, selector de modos y controles.
+Este paquete parte del repositorio `Aura-35.-main.zip` proporcionado por el Director José.
 
-## Cómo probar
-1. Sube los tres archivos a una carpeta de tu repositorio.
-2. Si GitHub Pages publica desde la raíz, coloca los tres en la raíz. Si publica desde `/docs`, colócalos juntos dentro de `docs/`.
-3. Abre la URL HTTPS de GitHub Pages desde el teléfono.
-4. Pulsa **Activar cámara** y concede permisos.
+## Qué se corrigió
+- Se restauró `index.html` desde el bundle original del propio repositorio (`aura35-v092-bundle.txt`), porque el `index.html` de la raíz estaba apuntando a una maqueta distinta (`cameraFeed`/`app.js`) y no al motor WebGL modular (`main.js`, `engine.js`, `camera.js`).
+- Se conservó el motor WebGL, el flujo de captura, los presets, los ajustes y la estructura modular existentes.
+- Se adaptó el visor a pantalla completa y el panel inferior a una barra de modos Liquid Glass desplazable.
+- Se añadió LIVE como modo visible del selector inferior; usa el flujo Live de 3 segundos que ya existía en `capture.js`.
+- La vista previa de la cámara frontal ahora se refleja como en la previsualización selfie de iPhone. La imagen guardada permanece sin reflejar por defecto; el ajuste Espejo sigue controlando el reflejo de la captura.
+- Se incrementó la versión de caché del service worker para que el navegador no siga mostrando el HTML antiguo.
 
-No abras `index.html` directamente como `file://`: los navegadores normalmente bloquean el acceso a la cámara en ese contexto. Se necesita HTTPS o localhost.
+## Archivos principales
+`index.html`, `app.css`, `main.js`, `camera.js`, `sw.js`.
 
-## Funciones implementadas
-- Vista previa en vivo mediante `getUserMedia`.
-- Cambio entre cámara frontal y trasera.
-- Foto: captura JPEG y descarga.
-- Video: grabación mediante `MediaRecorder` y descarga WebM.
-- Live: clip de vídeo de aproximadamente 3 segundos.
-- Selector deslizable Foto / Video / Retrato / Live.
-- Cuadrícula, espejo, fechador y marca de agua aplicados a las fotografías.
-- Temporizador de 3 segundos.
-- Flash/linterna y zoom si el navegador expone esas capacidades.
-- Exposición si el dispositivo expone `exposureCompensation`.
+Se mantienen `engine.js`, `capture.js`, `perf.js`, `settings.js`, `ui.js`, `tokens.css`, `glass.css` y los recursos originales del repositorio.
 
-## Limitaciones importantes
-- `Retrato` es por ahora un modo de interfaz; no aplica desenfoque computacional ni segmentación de sujeto.
-- `Live` genera un clip de 3 segundos; no crea un archivo Live Photo nativo de iOS.
-- La grabación se descarga en WebM cuando el navegador lo admite; la compatibilidad de formatos varía.
-- El flash continuo depende de soporte `torch` del navegador/dispositivo.
-- Los controles de exposición y zoom solo funcionan si el hardware expone esas capacidades.
-- La app solicita audio para grabar vídeo con sonido. El usuario debe conceder el permiso correspondiente.
-- No se ha integrado almacenamiento de galería, filtros ni motor de procesamiento de imagen.
+## Instalación
+1. Haz una copia de seguridad o crea una rama de prueba en GitHub.
+2. Sustituye los archivos del repositorio por los de este paquete, conservando la estructura de carpetas.
+3. Publica por HTTPS (por ejemplo, GitHub Pages).
+4. En el teléfono, cierra la PWA y vuelve a abrirla. Si conserva la versión anterior, borra los datos del sitio o recarga la página para que se active la nueva caché.
 
-## Seguridad y privacidad
-El vídeo se procesa en el navegador y no se envía a un servidor. La cámara y el micrófono solo se solicitan después de pulsar el botón de activación.
+## Límites que siguen vigentes
+- La PWA no puede duplicar de forma exacta el procesamiento fotográfico nativo, los sensores ni la interfaz privada del sistema iOS.
+- La calidad y velocidad dependen del navegador, GPU, cámara y perfil de rendimiento del teléfono.
+- El modo Retrato del motor actual es un efecto aproximado de desenfoque, no segmentación de sujeto de calidad nativa.
+- Flash/torch, exposición y zoom dependen de las capacidades que exponga el navegador/dispositivo.
+- LIVE es un clip de 3 segundos exportado por navegador, no un archivo Live Photo nativo de Apple.
+
+## Seguridad
+No se modifica ni se publica automáticamente ningún repositorio remoto. Este ZIP es una copia de trabajo para revisión.

@@ -295,7 +295,7 @@ if (!baseEngine) {
     const factor = Math.max(0.5, Math.min(1.65, 1 + ev * 0.22));
     if (canvas) {
       canvas.style.filter = !isLow ? `brightness(${factor.toFixed(3)})` : 'none';
-      canvas.style.transform = mirror ? 'scaleX(-1)' : 'none';
+      canvas.style.transform = camera.isFront() ? 'scaleX(-1)' : 'none';
     }
   }
 
@@ -375,8 +375,9 @@ if (!baseEngine) {
   }
 
   function applyModeUi() {
+    const activeMode = isLive && mode === 'photo' ? 'live' : mode;
     document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.mode === mode);
+      btn.classList.toggle('active', btn.dataset.mode === activeMode);
     });
     if (viewport) {
       viewport.classList.toggle('portrait-active', mode === 'portrait');
@@ -647,7 +648,19 @@ if (!baseEngine) {
     btn.addEventListener('click', () => {
       if (isRecordingVideo) stopVideoRecording();
       const nextMode = btn.dataset.mode;
-      mode = (nextMode === 'portrait' || nextMode === 'video') ? nextMode : 'photo';
+      if (nextMode === 'live') {
+        mode = 'photo';
+        isLive = true;
+        applyLiveUi();
+        settings.set('live', true);
+      } else {
+        mode = (nextMode === 'portrait' || nextMode === 'video') ? nextMode : 'photo';
+        if (mode === 'photo') {
+          isLive = false;
+          applyLiveUi();
+          settings.set('live', false);
+        }
+      }
       applyModeUi();
       settings.set('mode', mode);
       if (mode === 'portrait') {
@@ -684,6 +697,7 @@ if (!baseEngine) {
     await setRearTorch(false);
     baseEngine.setStatic(null);
     await camera.flip();
+    applyCanvasVisuals();
   });
 
   $('uploadInput').addEventListener('change', async (e) => {
