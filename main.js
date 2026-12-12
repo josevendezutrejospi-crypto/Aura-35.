@@ -1,4 +1,4 @@
-// AURA 35 v0.2.0 — Fase A: módulos, ajustes y perfiles de rendimiento (sin cambios visibles)
+// AURA 35 v0.2.0 — Fase A: módulos, ajustes y perfiles de rendimiento
 import * as settings from './settings.js';
 import * as perf from './perf.js';
 import { createEngine } from './engine.js';
@@ -6,6 +6,7 @@ import { createCamera, loadStaticImage } from './camera.js';
 import * as capture from './capture.js';
 import { notify, initPreview, showPreview } from './ui.js';
 
+window.__auraBoot = true;
 const $ = (id) => document.getElementById(id);
 const video = $('video');
 const canvas = $('glCanvas');
@@ -19,15 +20,19 @@ if (!engine) {
   const camera = createCamera(video, notify);
   const saved = settings.load();
   let isLive = saved.live;
-  let showDate = saved.date; // el fechador se dibuja en una fase posterior
+  let showDate = saved.date;
   let busy = false;
   let hideTimer = null;
 
-  badge.style.visibility = 'hidden';
+  if (badge) {
+    badge.classList.remove('recording');
+    badge.style.display = 'none';
+    badge.style.visibility = 'hidden';
+  }
+
   perf.setInfoProvider(engine.info);
   initPreview();
 
-  /* ----- Estado inicial desde ajustes ----- */
   engine.setPreset(saved.preset);
   document.querySelectorAll('.preset-btn').forEach(b => {
     b.classList.toggle('active', parseInt(b.dataset.preset, 10) === saved.preset);
@@ -37,7 +42,6 @@ if (!engine) {
   shutterBtn.classList.toggle('live-mode', isLive);
   $('dateToggle').classList.toggle('active', showDate);
 
-  /* ----- Eventos ----- */
   document.querySelectorAll('.preset-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
@@ -70,7 +74,7 @@ if (!engine) {
 
   $('uploadInput').addEventListener('change', async (e) => {
     const file = e.target.files[0];
-    e.target.value = ''; // permite volver a elegir el mismo archivo
+    e.target.value = '';
     if (!file || busy) return;
     try {
       engine.setStatic(await loadStaticImage(file, engine.photoMaxSide()));
@@ -88,7 +92,15 @@ if (!engine) {
       if (isLive && !engine.hasStatic()) {
         try {
           showPreview(await capture.live({
-            canvas, engine, onStart: () => { badge.classList.add('recording'); badge.style.visibility = 'visible'; }
+            canvas,
+            engine,
+            onStart: () => {
+              if (badge) {
+                badge.classList.add('recording');
+                badge.style.display = 'inline-flex';
+                badge.style.visibility = 'visible';
+              }
+            }
           }));
         } catch (err) {
           if (err.fallback) {
@@ -99,8 +111,11 @@ if (!engine) {
             notify('No se pudo grabar el clip.');
           }
         } finally {
-          badge.classList.remove('recording');
-          badge.style.visibility = 'hidden';
+          if (badge) {
+            badge.classList.remove('recording');
+            badge.style.display = 'none';
+            badge.style.visibility = 'hidden';
+          }
         }
       } else {
         showPreview(await capture.photo(engine));
@@ -114,11 +129,10 @@ if (!engine) {
     }
   });
 
-  /* ----- Ahorro de recursos al salir de la app ----- */
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       engine.setPaused(true);
-      hideTimer = setTimeout(() => camera.stop(), 15000); // libera la cámara si la pestaña sigue oculta
+      hideTimer = setTimeout(() => camera.stop(), 15000);
     } else {
       clearTimeout(hideTimer);
       engine.setPaused(false);
@@ -135,3 +149,4 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(e => console.warn('SW no registrado', e));
   });
 }
+
