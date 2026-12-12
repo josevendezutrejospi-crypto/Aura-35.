@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'aura35-v0.7.0';
+const CACHE_VERSION = 'aura35-v0.8.0';
 const ASSETS = [
   './',
   './index.html',
@@ -38,6 +38,12 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).catch(() => caches.match('./index.html')))
+    fetch(req)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_VERSION).then(c => c.put(req, copy)).catch(() => {});
+        return res;
+      })
+      .catch(() => caches.match(req).then(hit => hit || caches.match('./index.html')))
   );
 });
